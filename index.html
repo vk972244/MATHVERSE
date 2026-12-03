@@ -92,9 +92,6 @@ body.god{background:#2a1a1a}
 <h3 id="h_range"></h3>
 <input type="number" id="rmin" value="1"> <span id="to"></span> <input type="number" id="rmax" value="30">
 <div class="small" id="t_range"></div>
-<h3 id="h_tbl"></h3>
-<input type="number" id="tbl" placeholder="13">
-<div class="small" id="t_tbl"></div>
 <button class="start" id="start"></button>
 <div id="legal-links">
   <a href="Privacy.html">Privacy Policy</a>
@@ -133,8 +130,8 @@ const SFX={
 };
 
 const TXT={
- hi:{tag:'तैयार हो, योद्धा?',sub:'हर हर महादेव! दिमाग की तलवार से गणित जीतो',enter:'युद्ध शुरू',mode:'मोड',timer:'टाइमर',ops:'ऑपरेशन्स',range:'नंबर रेंज (कम से ज़्यादा)',to:'से',trange:'उदाहरण: 1 से 30 यानी नंबर सिर्फ़ इसी रेंज से आएंगे।',tbl:'सिर्फ़ टेबल (ज़रूरी नहीं)',ttbl:'खाली छोड़ें तो सभी टेबल।',start:'शुरू',time:'समय',score:'स्कोर',lives:'ज़िंदगी',again:'फिर खेलें',none:'इनमें से कोई नहीं',unl:'अनलिमिटेड',min:' मिनट',lost:'ज़िंदगी खत्म',tup:'समय खत्म',cor:'सही',streak:'सतत',dig:'अंक लेवल',modes:{easy:'आसान',normal:'नॉर्मल',god:'गॉड ऑफ वॉर'},ops:{add:'जोड़ +',sub:'घटाव -',mul:'गुणा x',div:'भाग /',sq:'वर्ग',cu:'घन',pct:'प्रतिशत',rat:'रेशियो'},sqT:' का वर्ग',cuT:' का घन',pctOf:' का ',pctFrac:' को भिन्न में लिखो',ratT:' का सबसे सरल रेशियो'},
- en:{tag:'Ready, warrior?',sub:'Har Har Mahadev! Conquer maths with the sword of your mind',enter:'BEGIN BATTLE',mode:'Mode',timer:'Timer',ops:'Operations',range:'Number range (min to max)',to:'to',trange:'Example: 1 to 30 means numbers only come from 1 to 30.',tbl:'Tables only (optional)',ttbl:'Leave empty for all tables.',start:'START',time:'Time',score:'Score',lives:'Lives',again:'PLAY AGAIN',none:'None of the above',unl:'Unlimited',min:' min',lost:'Out of lives',tup:"Time's up",cor:'Correct',streak:'Streak',dig:'digit level',modes:{easy:'Easy',normal:'Normal',god:'God of War'},ops:{add:'Add +',sub:'Subtract -',mul:'Multiply x',div:'Divide /',sq:'Square',cu:'Cube',pct:'Percentage',rat:'Ratio'},sqT:' squared',cuT:' cubed',pctOf:' of ',pctFrac:' as a fraction',ratT:' as simplest ratio'}
+ hi:{tag:'तैयार हो, योद्धा?',sub:'हर हर महादेव! दिमाग की तलवार से गणित जीतो',enter:'युद्ध शुरू',mode:'मोड',timer:'टाइमर',ops:'ऑपरेशन्स',range:'नंबर रेंज (कम से ज़्यादा)',to:'से',trange:'उदाहरण: 1 से 30 यानी नंबर सिर्फ़ इसी रेंज से आएंगे।',start:'शुरू',time:'समय',score:'स्कोर',lives:'ज़िंदगी',again:'फिर खेलें',none:'इनमें से कोई नहीं',unl:'अनलिमिटेड',min:' मिनट',lost:'ज़िंदगी खत्म',tup:'समय खत्म',cor:'सही',streak:'सतत',dig:'अंक लेवल',modes:{easy:'आसान',normal:'नॉर्मल',god:'गॉड ऑफ वॉर'},ops:{add:'जोड़ +',sub:'घटाव -',mul:'गुणा x',div:'भाग /',sq:'वर्ग',cu:'घन',pct:'प्रतिशत',rat:'रेशियो'},sqT:' का वर्ग',cuT:' का घन',pctOf:' का ',pctFrac:' को भिन्न में लिखो',ratT:' का सबसे सरल रेशियो'},
+ en:{tag:'Ready, warrior?',sub:'Har Har Mahadev! Conquer maths with the sword of your mind',enter:'BEGIN BATTLE',mode:'Mode',timer:'Timer',ops:'Operations',range:'Number range (min to max)',to:'to',trange:'Example: 1 to 30 means numbers only come from 1 to 30.',start:'START',time:'Time',score:'Score',lives:'Lives',again:'PLAY AGAIN',none:'None of the above',unl:'Unlimited',min:' min',lost:'Out of lives',tup:"Time's up",cor:'Correct',streak:'Streak',dig:'digit level',modes:{easy:'Easy',normal:'Normal',god:'God of War'},ops:{add:'Add +',sub:'Subtract -',mul:'Multiply x',div:'Divide /',sq:'Square',cu:'Cube',pct:'Percentage',rat:'Ratio'},sqT:' squared',cuT:' cubed',pctOf:' of ',pctFrac:' as a fraction',ratT:' as simplest ratio'}
 };
 let LANG='hi';
 const T=()=>TXT[LANG];
@@ -147,7 +144,7 @@ let cfg={mode:'easy',timer:60,ops:new Set(['add','sub','mul','div'])};
 function chips(id,items,isOn,click){const box=$(id);box.innerHTML='';items.forEach(it=>{const c=document.createElement('div');c.className='chip'+(isOn(it)?' on':'');c.textContent=it.label;c.onclick=()=>{SFX.tap();click(it);chips(id,items,isOn,click)};box.appendChild(c)})}
 function buildMenu(){
  const t=T();
- $('h_mode').textContent=t.mode;$('h_timer').textContent=t.timer;$('h_ops').textContent=t.ops;$('h_range').textContent=t.range;$('to').textContent=t.to;$('t_range').textContent=t.trange;$('h_tbl').textContent=t.tbl;$('t_tbl').textContent=t.ttbl;$('start').textContent=t.start;$('again').textContent=t.again;
+ $('h_mode').textContent=t.mode;$('h_timer').textContent=t.timer;$('h_ops').textContent=t.ops;$('h_range').textContent=t.range;$('to').textContent=t.to;$('t_range').textContent=t.trange;$('start').textContent=t.start;$('again').textContent=t.again;
  $('tag').textContent=TXT.en.tag;$('sub').textContent=TXT.en.sub;$('enter').textContent=TXT.en.enter;
  $('l_time').textContent=t.time;$('l_score').textContent=t.score;$('l_lives').textContent=t.lives;
  chips('modes',Object.keys(MODES).map(k=>({k,label:t.modes[k]})),i=>cfg.mode===i.k,i=>cfg.mode=i.k);
@@ -168,7 +165,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[
 function makeQuestion(){
  const ops=[...cfg.ops];const op=ops[rnd(0,ops.length-1)];
  const lo=parseInt($('rmin').value)||null,hi=parseInt($('rmax').value)||null;
- const tbl=parseInt($('tbl').value)||null;
+
  const m=cfg.mode;const d=digitsNow();const t=T();
  let text,ans;
  const n=()=>numWithDigits(d,lo,hi);
@@ -181,8 +178,8 @@ function makeQuestion(){
   let a=rnd(R[0],R[1]),b=rnd(R[0],R[1]);if(b>a)[a,b]=[b,a];text=a+' - '+b+' = ?';ans=a-b
  }
  else if(op==='mul'){
-  if(tbl){const b=rnd(1,Math.max(10,hi||20));text=tbl+' x '+b+' = ?';ans=tbl*b}
-  else if(m==='god'){const a=rnd(100,999),b=rnd(11,99);text=a+' x '+b+' = ?';ans=a*b}
+
+  if(m==='god'){const a=rnd(100,999),b=rnd(11,99);text=a+' x '+b+' = ?';ans=a*b}
   else if(m==='normal'){const a=rnd(11,99),b=rnd(6,19);text=a+' x '+b+' = ?';ans=a*b}
   else{const a=n(),b=numWithDigits(Math.min(d,2),lo,hi);text=a+' x '+b+' = ?';ans=a*b}
  }
