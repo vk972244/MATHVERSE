@@ -41,13 +41,15 @@ body{margin:0;font-family:Roboto,Arial,sans-serif;background:#303030;color:#5a7f
 input[type=number]{width:90px;padding:10px;border-radius:4px;border:none;font-size:16px;background:#3f4a58;color:#fff}
 .start{width:100%;margin-top:20px;padding:18px;font-size:20px;border:none;border-radius:4px;background:#5a7ba3;color:#fff;cursor:pointer}
 #game,#over{flex:1;display:flex;flex-direction:column}
-#back{position:absolute;top:50px;left:14px;font-size:30px;background:none;border:none;color:#5a7fa8;cursor:pointer;padding:4px 10px;z-index:5}
+
+/* BACK ARROW: now sits right under the hourglass */
+#back{font-size:28px;line-height:1;background:none;border:none;color:#5a7fa8;cursor:pointer;padding:6px 0 0;margin:0}
 
 /* GAME HUD */
 #hud{
 display:grid;
 grid-template-columns:1fr 1fr 1fr;
-align-items:center;
+align-items:start;
 padding:24px 14px 10px;
 font-size:30px;
 gap:6px;
@@ -58,7 +60,7 @@ min-width:0;
 display:flex;
 flex-direction:column;
 align-items:center;
-justify-content:center
+justify-content:flex-start
 }
 #hud>div:first-child{align-items:flex-start;text-align:left}
 #hud>div:last-child{align-items:flex-end;text-align:right}
@@ -82,7 +84,7 @@ letter-spacing:2px;
 white-space:nowrap
 }
 
-/* MODE AND STREAK BADGES */
+/* MODE AND STREAK BADGES: same plain look as the rest of the game */
 #game-badges{
 display:flex;
 justify-content:space-between;
@@ -96,21 +98,15 @@ align-items:center;
 justify-content:center;
 min-height:34px;
 padding:7px 13px;
-border:1px solid #b84a3a;
-border-radius:7px;
-background:linear-gradient(135deg,#4a1717,#241010);
-color:#ffd7b0;
+border:none;
+border-radius:4px;
+background:#3f4a58;
+color:#d5dde8;
 font-size:13px;
-font-weight:800;
-letter-spacing:.4px;
-box-shadow:0 0 10px rgba(190,45,35,.22)
+font-weight:400
 }
 #mode-badge{margin-right:auto}
-#streak-badge{
-margin-left:auto;
-color:#ffd36a;
-border-color:#9b7028
-}
+#streak-badge{margin-left:auto}
 
 #qwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #question{font-size:50px;text-align:center;padding:0 8px}
@@ -171,7 +167,6 @@ body.god{background:#2a1a1a}
 </div>
 
 <div id="game" class="hidden">
-<button id="back">&#8592;</button>
 
 <div id="hud">
 <div>
@@ -180,6 +175,7 @@ body.god{background:#2a1a1a}
 <span id="time-icon" aria-hidden="true">⌛</span>
 <span id="time-value">0:00</span>
 </b>
+<button id="back" aria-label="Back">&#8592;</button>
 </div>
 <div>
 <span class="lab" id="l_score"></span>
@@ -268,8 +264,8 @@ cor:'सही',
 streak:'सतत',
 dig:'अंक लेवल',
 modes:{easy:'आसान',normal:'नॉर्मल',god:'गॉड ऑफ वॉर'},
-sqT:' का वर्ग',
-cuT:' का घन',
+sqT:'²',
+cuT:'³',
 pctOf:' का ',
 pctFrac:' को भिन्न में लिखो',
 ratT:' का सबसे सरल रेशियो'
@@ -298,8 +294,8 @@ cor:'Correct',
 streak:'Streak',
 dig:'digit level',
 modes:{easy:'Easy',normal:'Normal',god:'God of War'},
-sqT:' squared',
-cuT:' cubed',
+sqT:'²',
+cuT:'³',
 pctOf:' of ',
 pctFrac:' as a fraction',
 ratT:' as simplest ratio'
