@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,18 +35,12 @@ body{margin:0;font-family:Roboto,Arial,sans-serif;background:#303030;color:#5a7f
 #legal-links a{color:#9db9dc;text-decoration:underline}
 #menu h3{margin:16px 0 8px;font-weight:400;font-size:15px;color:#8aa6c6}
 .range-row{margin-top:8px}
-.range-row input{flex:1;min-width:0;width:0}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .chip{padding:12px 16px;border-radius:4px;background:#3f4a58;color:#d5dde8;cursor:pointer;user-select:none}
 .chip.on{background:#5a7ba3;color:#fff}
-input[type=number]{width:90px;padding:10px;border-radius:4px;border:none;font-size:16px;background:#3f4a58;color:#fff}
 .start{width:100%;margin-top:20px;padding:18px;font-size:20px;border:none;border-radius:4px;background:#5a7ba3;color:#fff;cursor:pointer}
 #game,#over{flex:1;display:flex;flex-direction:column}
-
-/* BACK ARROW: now sits right under the hourglass */
 #back{font-size:28px;line-height:1;background:none;border:none;color:#5a7fa8;cursor:pointer;padding:6px 0 0;margin:0}
-
-/* GAME HUD */
 #hud{
 display:grid;
 grid-template-columns:1fr 1fr 1fr;
@@ -70,44 +65,14 @@ display:block;
 opacity:.75;
 margin-bottom:4px
 }
-#time{
-display:flex;
-align-items:center;
-gap:6px;
-font-size:25px
-}
+#time{display:flex;align-items:center;gap:6px;font-size:25px}
 #time-icon{font-size:25px}
 #score{font-size:34px}
-#lives{
-font-size:29px;
-letter-spacing:2px;
-white-space:nowrap
-}
-
-/* MODE AND STREAK BADGES: same plain look as the rest of the game */
-#game-badges{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:8px 10px 2px;
-gap:10px
-}
-.game-badge{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-min-height:34px;
-padding:7px 13px;
-border:none;
-border-radius:4px;
-background:#3f4a58;
-color:#d5dde8;
-font-size:13px;
-font-weight:400
-}
+#lives{font-size:29px;letter-spacing:2px;white-space:nowrap}
+#game-badges{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 2px;gap:10px}
+.game-badge{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 13px;border:none;border-radius:4px;background:#3f4a58;color:#d5dde8;font-size:13px;font-weight:400}
 #mode-badge{margin-right:auto}
 #streak-badge{margin-left:auto}
-
 #qwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #question{font-size:50px;text-align:center;padding:0 8px}
 #lvl{font-size:13px;opacity:.7;margin-top:10px}
@@ -121,7 +86,6 @@ font-weight:400
 #over h2{font-size:34px;margin:0 0 10px}
 #over p{font-size:18px}
 body.god{background:#2a1a1a}
-
 @media(max-width:360px){
 #hud{padding-left:9px;padding-right:9px}
 #time{font-size:21px}
@@ -134,7 +98,6 @@ body.god{background:#2a1a1a}
 </head>
 <body>
 <div id="app">
-
 <div id="intro">
 <div id="sun"></div><div id="ground"></div>
 <div class="spark" style="left:12%;animation-delay:0s"></div><div class="spark" style="left:28%;animation-delay:1.2s"></div><div class="spark" style="left:46%;animation-delay:2.4s"></div><div class="spark" style="left:63%;animation-delay:.7s"></div><div class="spark" style="left:82%;animation-delay:3s"></div><div class="spark" style="left:92%;animation-delay:1.8s"></div>
@@ -154,10 +117,7 @@ body.god{background:#2a1a1a}
 <h3 id="h_ops">SEGMENTS</h3><div class="row" id="ops"></div>
 <h3 id="h_timer"></h3><div class="row" id="timers"></div>
 <h3 id="h_range"></h3>
-<div class="row range-row">
-<input type="number" id="rmin" placeholder="Minimum" aria-label="Minimum" min="1">
-<input type="number" id="rmax" placeholder="Maximum" aria-label="Maximum" min="1">
-</div>
+<div class="row range-row" id="ranges"></div>
 <button class="start" id="start"></button>
 <div id="legal-links">
 <a href="Privacy.html">Privacy Policy</a>
@@ -167,7 +127,6 @@ body.god{background:#2a1a1a}
 </div>
 
 <div id="game" class="hidden">
-
 <div id="hud">
 <div>
 <span class="lab" id="l_time"></span>
@@ -177,26 +136,14 @@ body.god{background:#2a1a1a}
 </b>
 <button id="back" aria-label="Back">&#8592;</button>
 </div>
-<div>
-<span class="lab" id="l_score"></span>
-<b id="score">0</b>
+<div><span class="lab" id="l_score"></span><b id="score">0</b></div>
+<div><span class="lab" id="l_lives"></span><b id="lives" aria-label="3 lives">❤️❤️❤️</b></div>
 </div>
-<div>
-<span class="lab" id="l_lives"></span>
-<b id="lives" aria-label="3 lives">❤️❤️❤️</b>
-</div>
-</div>
-
-<div id="qwrap">
-<div id="question"></div>
-<div id="lvl"></div>
-</div>
-
+<div id="qwrap"><div id="question"></div><div id="lvl"></div></div>
 <div id="game-badges">
 <span class="game-badge" id="mode-badge">Easy Mode</span>
 <span class="game-badge" id="streak-badge">Streak: 0</span>
 </div>
-
 <div id="opts"></div>
 </div>
 
@@ -204,8 +151,8 @@ body.god{background:#2a1a1a}
 <h2 id="otitle"></h2><p id="osum"></p>
 <button class="start" id="again"></button>
 </div>
-
 </div>
+
 <script>
 const $=id=>document.getElementById(id);
 let AC;
@@ -215,7 +162,6 @@ if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
 if(AC.state==='suspended')AC.resume();
 return AC
 }
-
 function tone(f,d,type,vol,when,slide){
 const a=audio(),t=a.currentTime+(when||0),o=a.createOscillator(),g=a.createGain();
 o.type=type||'sine';
@@ -223,10 +169,8 @@ o.frequency.setValueAtTime(f,t);
 if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
 g.gain.setValueAtTime(vol||.2,t);
 g.gain.exponentialRampToValueAtTime(.001,t+d);
-o.connect(g);
-g.connect(a.destination);
-o.start(t);
-o.stop(t+d)
+o.connect(g);g.connect(a.destination);
+o.start(t);o.stop(t+d)
 }
 
 const SFX={
@@ -246,28 +190,13 @@ sub:'हर हर महादेव! दिमाग की तलवार �
 enter:'युद्ध शुरू',
 mode:'मोड',
 ops:{add:'जोड़ +',sub:'घटाव −',mul:'गुणा ×',div:'भाग ÷',sq:'वर्ग',cu:'घन',pct:'प्रतिशत',rat:'रेशियो'},
-timer:'टाइमर',
-range:'नंबर रेंज',
-to:'से',
-trange:'',
-start:'शुरू',
-time:'समय',
-score:'स्कोर',
-lives:'ज़िंदगी',
-again:'फिर खेलें',
-none:'इनमें से कोई नहीं',
-unl:'अनलिमिटेड',
-min:' मिनट',
-lost:'ज़िंदगी खत्म',
-tup:'समय खत्म',
-cor:'सही',
-streak:'सतत',
-dig:'अंक लेवल',
+timer:'टाइमर',range:'नंबर रेंज',to:'से',trange:'',
+start:'शुरू',time:'समय',score:'स्कोर',lives:'ज़िंदगी',
+again:'फिर खेलें',none:'इनमें से कोई नहीं',unl:'अनलिमिटेड',
+min:' मिनट',lost:'ज़िंदगी खत्म',tup:'समय खत्म',
+cor:'सही',streak:'सतत',dig:'अंक लेवल',
 modes:{easy:'आसान',normal:'नॉर्मल',god:'गॉड ऑफ वॉर'},
-sqT:'²',
-cuT:'³',
-pctOf:' का ',
-pctFrac:' को भिन्न में लिखो',
+sqT:'²',cuT:'³',pctOf:' का ',pctFrac:' को भिन्न में लिखो',
 ratT:' का सबसे सरल रेशियो'
 },
 en:{
@@ -276,28 +205,13 @@ sub:'Har Har Mahadev! Conquer maths with the sword of your mind',
 enter:'BEGIN BATTLE',
 mode:'Mode',
 ops:{add:'Add +',sub:'Subtract −',mul:'Multiply ×',div:'Divide ÷',sq:'Square',cu:'Cube',pct:'Percentage',rat:'Ratio'},
-timer:'Timer',
-range:'Number range',
-to:'to',
-trange:'',
-start:'START',
-time:'Time',
-score:'Score',
-lives:'Lives',
-again:'PLAY AGAIN',
-none:'None of the above',
-unl:'Unlimited',
-min:' min',
-lost:'Out of lives',
-tup:"Time's up",
-cor:'Correct',
-streak:'Streak',
-dig:'digit level',
+timer:'Timer',range:'Number range',to:'to',trange:'',
+start:'START',time:'Time',score:'Score',lives:'Lives',
+again:'PLAY AGAIN',none:'None of the above',unl:'Unlimited',
+min:' min',lost:'Out of lives',tup:"Time's up",
+cor:'Correct',streak:'Streak',dig:'digit level',
 modes:{easy:'Easy',normal:'Normal',god:'God of War'},
-sqT:'²',
-cuT:'³',
-pctOf:' of ',
-pctFrac:' as a fraction',
+sqT:'²',cuT:'³',pctOf:' of ',pctFrac:' as a fraction',
 ratT:' as simplest ratio'
 }
 };
@@ -321,8 +235,16 @@ const TIMERS=[
 let cfg={
 mode:'easy',
 timer:60,
+range:{min:1,max:10},
 ops:new Set(['add','sub','mul','div','sq','cu','pct','rat'])
 };
+
+const RANGES=[
+{min:1,max:10,label:'1–10'},
+{min:10,max:20,label:'10–20'},
+{min:20,max:30,label:'20–30'},
+{min:30,max:40,label:'30–40'}
+];
 
 function chips(id,items,isOn,click){
 const box=$(id);
@@ -377,6 +299,12 @@ i=>cfg.timer===i.s,
 i=>cfg.timer=i.s
 );
 
+chips('ranges',
+RANGES,
+i=>cfg.range.min===i.min&&cfg.range.max===i.max,
+i=>cfg.range={min:i.min,max:i.max}
+);
+
 document.querySelectorAll('.lang').forEach(l=>
 l.classList.toggle('on',l.dataset.l===LANG)
 );
@@ -422,8 +350,8 @@ return a
 function makeQuestion(){
 const ops=[...cfg.ops];
 const op=ops[rnd(0,ops.length-1)];
-const lo=$('rmin').value===''?1:parseInt($('rmin').value);
-const hi=$('rmax').value===''?30:parseInt($('rmax').value);
+const lo=cfg.range.min;
+const hi=cfg.range.max;
 const m=cfg.mode;
 const d=digitsNow();
 const t=T();
@@ -433,31 +361,26 @@ const n=()=>numWithDigits(d,lo,hi);
 if(op==='add'){
 const R=m==='god'?[100,99999]:m==='normal'?[10,999]:[1,99];
 const a=rnd(R[0],R[1]),b=rnd(R[0],R[1]);
-text=a+' + '+b+' = ?';
-ans=a+b
+text=a+' + '+b+' = ?';ans=a+b
 }
 else if(op==='sub'){
 const R=m==='god'?[100,99999]:m==='normal'?[10,999]:[1,99];
 let a=rnd(R[0],R[1]),b=rnd(R[0],R[1]);
 if(b>a)[a,b]=[b,a];
-text=a+' - '+b+' = ?';
-ans=a-b
+text=a+' - '+b+' = ?';ans=a-b
 }
 else if(op==='mul'){
 if(m==='god'){
 const a=rnd(100,999),b=rnd(11,99);
-text=a+' x '+b+' = ?';
-ans=a*b
+text=a+' x '+b+' = ?';ans=a*b
 }
 else if(m==='normal'){
 const a=rnd(11,99),b=rnd(6,19);
-text=a+' x '+b+' = ?';
-ans=a*b
+text=a+' x '+b+' = ?';ans=a*b
 }
 else{
 const a=n(),b=numWithDigits(Math.min(d,2),lo,hi);
-text=a+' x '+b+' = ?';
-ans=a*b
+text=a+' x '+b+' = ?';ans=a*b
 }
 }
 else if(op==='div'){
@@ -468,18 +391,15 @@ else{
 b=numWithDigits(Math.min(d,2),lo,hi);
 q=numWithDigits(Math.min(d,2),lo,hi)
 }
-text=(b*q)+' / '+b+' = ?';
-ans=q
+text=(b*q)+' / '+b+' = ?';ans=q
 }
 else if(op==='sq'){
 const a=m==='god'?rnd(31,99):m==='normal'?rnd(13,40):numWithDigits(Math.min(d,2),lo,hi);
-text=a+t.sqT+' = ?';
-ans=a*a
+text=a+t.sqT+' = ?';ans=a*a
 }
 else if(op==='cu'){
 const a=m==='god'?rnd(11,30):m==='normal'?rnd(6,15):numWithDigits(1,lo,Math.min(hi||9,9));
-text=a+t.cuT+' = ?';
-ans=a*a*a
+text=a+t.cuT+' = ?';ans=a*a*a
 }
 else if(op==='rat'){
 return ratioQuestion()
@@ -560,8 +480,7 @@ if(Math.random()<.2){
 const i=opts.indexOf(ans);
 let w;
 do{w=ans+rnd(1,15)}while(opts.includes(w));
-opts[i]=w;
-correct=4
+opts[i]=w;correct=4
 }else correct=opts.indexOf(ans);
 return{text,opts:opts.map(String),correct}
 }
@@ -575,7 +494,6 @@ box.innerHTML='';
 S.q.opts.forEach((o,i)=>box.appendChild(optBtn(o,i)));
 box.appendChild(optBtn(T().none,4,true));
 S.qLeft=MODES[cfg.mode].secs;
-
 $('lvl').textContent=digitsNow()+' '+T().dig;
 $('mode-badge').textContent=LANG==='hi'?T().modes[cfg.mode]+' मोड':T().modes[cfg.mode]+' Mode';
 $('streak-badge').textContent=T().streak+': '+S.streak;
@@ -661,10 +579,7 @@ document.body.classList.remove('god');
 }
 
 function toMenu(){
-if(S){
-S.over=true;
-clearInterval(S.iv)
-}
+if(S){S.over=true;clearInterval(S.iv)}
 document.body.classList.remove('god');
 $('game').classList.add('hidden');
 $('over').classList.add('hidden');
