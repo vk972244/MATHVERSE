@@ -4,10 +4,6 @@
 <meta charset="UTF-8">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4505052351474371" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#7a2e1d">
 <title>MATHVERSE</title>
 <style>
 :root{
@@ -140,6 +136,31 @@ radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(60,25,8,.65) 100%),
 #c9a374
 }
 
+
+#home-screen,#play-screen,#train-screen,#lessons-screen{flex:1;min-height:0;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px}
+.topbar h2{margin:0;color:var(--burgundy);font-family:var(--display);letter-spacing:2px}
+.icon-menu{border:1px solid var(--edge);background:var(--paper-2);color:var(--ink);font-size:25px;width:42px;height:38px;border-radius:3px}
+.bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 10px 12px;border-top:1px solid var(--edge);background:rgba(235,227,208,.92)}
+.nav-btn{padding:10px 3px;border:1px solid var(--edge);border-radius:3px;background:var(--paper-2);color:var(--ink);font:15px var(--serif)}
+.nav-btn.active{background:var(--burgundy);color:#f6e6bd}
+.home-content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.home-score{font:700 64px var(--num);color:var(--burgundy);margin:10px}
+.home-label{font-size:18px;color:var(--ink-soft)}
+.empty-page{flex:1;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-style:italic}
+#menu-pop{position:absolute;z-index:20;right:12px;top:56px;width:min(260px,calc(100% - 24px));padding:12px;background:var(--paper);border:1px solid var(--edge);box-shadow:0 5px 18px #2a1b0e55}
+#menu-pop button,#menu-pop a{display:block;width:100%;text-align:left;padding:10px;border:0;border-bottom:1px solid #8a6a3a55;background:transparent;color:var(--ink);font:16px var(--serif);text-decoration:none}
+#menu-pop .langrow{display:flex;gap:8px;padding:6px 0}
+#menu-pop .lang{flex:1;text-align:center;padding:8px}
+.range-control{padding:12px 4px 4px}
+.range-values{display:flex;justify-content:space-between;font-weight:700;color:var(--burgundy);font-size:17px;margin-bottom:10px}
+.dual-range{height:28px;position:relative;margin:0 8px}
+.dual-range .track{position:absolute;left:0;right:0;top:12px;height:4px;background:var(--paper-3);border:1px solid var(--edge);border-radius:4px}
+.dual-range input{position:absolute;inset:0;width:100%;height:28px;margin:0;background:none;pointer-events:none;appearance:none}
+.dual-range input::-webkit-slider-thumb{pointer-events:auto;appearance:none;width:18px;height:18px;border-radius:50%;background:var(--burgundy);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--edge);cursor:grab}
+.dual-range input::-moz-range-thumb{pointer-events:auto;width:15px;height:15px;border-radius:50%;background:var(--burgundy);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--edge);cursor:grab}
+.range-example{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:8px}
+
 @media(max-width:360px){
 #hud{padding-left:9px;padding-right:9px}
 #time{font-size:21px}
@@ -163,25 +184,17 @@ radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(60,25,8,.65) 100%),
 <button id="enter"></button>
 </div>
 
-<div id="menuwrap" class="hidden" style="flex:1;display:flex;flex-direction:column;min-height:0">
-<div id="langbar">
-<div class="lang on" data-l="en">English</div>
-<div class="lang" data-l="hi">हिंदी</div>
-</div>
-<div id="menu">
-<h3 id="h_mode"></h3><div class="row" id="modes"></div>
-<h3 id="h_ops">SEGMENTS</h3><div class="row" id="ops"></div>
-<h3 id="h_timer"></h3><div class="row" id="timers"></div>
-<h3 id="h_range"></h3>
-<div class="row range-row" id="ranges"></div>
-<button class="start" id="start"></button>
-<div id="legal-links">
-<a href="Privacy.html">Privacy Policy</a>
-<a href="Terms.html">Terms and Conditions</a>
-</div>
-</div>
-</div>
-
+<div id="menuwrap" class="hidden" style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative">
+<div id="home-screen"><div class="topbar"><h2>MATHVERSE</h2><button class="icon-menu" id="menu-toggle">⋮</button></div><div class="home-content"><div class="home-label" id="home-score-label">Total Score</div><div class="home-score" id="home-total-score">0</div></div></div>
+<div id="play-screen" class="hidden"><div class="topbar"><h2 id="play-title">PLAY</h2><button class="icon-menu" id="play-menu-toggle">⋮</button></div>
+<div id="menu" style="flex:1;overflow-y:auto;padding:6px 14px 14px">
+<h3 id="h_mode"></h3><div class="row" id="modes"></div><h3 id="h_ops">SEGMENTS</h3><div class="row" id="ops"></div><h3 id="h_timer"></h3><div class="row" id="timers"></div><h3 id="h_range"></h3>
+<div class="range-control"><div class="range-values"><span id="range-min-value">1</span><span id="range-max-value">100</span></div><div class="dual-range"><div class="track"></div><input id="range-min" type="range" min="1" max="500" value="1"><input id="range-max" type="range" min="1" max="500" value="100"></div><div class="range-example" id="range-example"></div></div>
+<button class="start" id="start"></button></div></div>
+<div id="train-screen" class="hidden"><div class="topbar"><h2>TRAIN</h2><button class="icon-menu" id="train-menu-toggle">⋮</button></div><div class="empty-page" id="train-empty">Coming soon</div></div>
+<div id="lessons-screen" class="hidden"><div class="topbar"><h2>LESSONS</h2><button class="icon-menu" id="lessons-menu-toggle">⋮</button></div><div class="empty-page" id="lessons-empty">Coming soon</div></div>
+<div class="bottom-nav"><button class="nav-btn active" data-page="home" id="nav-home">Home</button><button class="nav-btn" data-page="play" id="nav-play">Play</button><button class="nav-btn" data-page="train" id="nav-train">Train</button><button class="nav-btn" data-page="lessons" id="nav-lessons">Lessons</button></div>
+<div id="menu-pop" class="hidden"><div class="langrow"><button class="lang on" data-l="en">English</button><button class="lang" data-l="hi">हिंदी</button></div><a href="Privacy.html">Privacy Policy</a><a href="Terms.html">Terms and Conditions</a><button id="share-link">Share</button></div></div>
 <div id="game" class="hidden">
 <div id="hud">
 <div>
@@ -253,7 +266,7 @@ min:' मिनट',lost:'ज़िंदगी खत्म',tup:'समय ख
 cor:'सही',streak:'सतत',dig:'अंक लेवल',
 modes:{easy:'आसान',normal:'नॉर्मल',god:'गॉड ऑफ वॉर'},
 sqT:'²',cuT:'³',pctOf:' का ',pctFrac:' को भिन्न में लिखो',
-ratT:' का सबसे सरल रेशियो'
+ratT:''
 },
 en:{
 tag:'Ready, warrior?',
@@ -268,7 +281,7 @@ min:' min',lost:'Out of lives',tup:"Time's up",
 cor:'Correct',streak:'Streak',dig:'digit level',
 modes:{easy:'Easy',normal:'Normal',god:'God of War'},
 sqT:'²',cuT:'³',pctOf:' of ',pctFrac:' as a fraction',
-ratT:' as simplest ratio'
+ratT:''
 }
 };
 
@@ -291,7 +304,7 @@ const TIMERS=[
 let cfg={
 mode:'easy',
 timer:60,
-range:{min:1,max:10},
+range:{min:1,max:100},
 ops:new Set(['add','sub','mul','div','sq','cu','pct','rat'])
 };
 
@@ -415,12 +428,12 @@ let text,ans;
 const n=()=>numWithDigits(d,lo,hi);
 
 if(op==='add'){
-const R=m==='god'?[100,99999]:m==='normal'?[10,999]:[1,99];
+const R=[lo,hi];
 const a=rnd(R[0],R[1]),b=rnd(R[0],R[1]);
 text=a+' + '+b+' = ?';ans=a+b
 }
 else if(op==='sub'){
-const R=m==='god'?[100,99999]:m==='normal'?[10,999]:[1,99];
+const R=[lo,hi];
 let a=rnd(R[0],R[1]),b=rnd(R[0],R[1]);
 if(b>a)[a,b]=[b,a];
 text=a+' - '+b+' = ?';ans=a-b
@@ -495,7 +508,7 @@ if(a===b)b=a+1;
 const g=gcd(a,b);
 const ra=a/g,rb=b/g;
 const right=ra+':'+rb;
-const text=(a*g0)+' : '+(b*g0)+T().ratT+' = ?';
+const text=(a*g0)+' : '+(b*g0);
 const set=new Set([right]);
 let tries=0;
 while(set.size<4&&tries++<60){
@@ -512,7 +525,7 @@ if(Math.random()<.2){
 opts[opts.indexOf(right)]=(ra+3)+':'+(rb+2);
 correct=4
 }else correct=opts.indexOf(right);
-return{text,opts,correct}
+return{text,opts,correct,isRatio:true}
 }
 
 function buildOptions(text,ans){
@@ -541,8 +554,11 @@ opts[i]=w;correct=4
 return{text,opts:opts.map(String),correct}
 }
 
+let recentQuestions=[];
 function showQ(){
-S.q=makeQuestion();
+let candidate=makeQuestion(),tries=0;
+while(recentQuestions.includes(candidate.text)&&tries++<40)candidate=makeQuestion();
+S.q=candidate;recentQuestions.push(S.q.text);if(recentQuestions.length>15)recentQuestions.shift();
 S.locked=false;
 $('question').textContent=S.q.text;
 const box=$('opts');
@@ -550,7 +566,7 @@ box.innerHTML='';
 S.q.opts.forEach((o,i)=>box.appendChild(optBtn(o,i)));
 box.appendChild(optBtn(T().none,4,true));
 S.qLeft=MODES[cfg.mode].secs;
-$('lvl').textContent=digitsNow()+' '+T().dig;
+$('lvl').textContent=S.q.isRatio?(LANG==='hi'?'अनुपात ज्ञात करें':'Find the Ratio'):digitsNow()+' '+T().dig;
 $('mode-badge').textContent=LANG==='hi'?T().modes[cfg.mode]+' मोड':T().modes[cfg.mode]+' Mode';
 $('streak-badge').textContent=T().streak+': '+S.streak;
 }
@@ -581,18 +597,18 @@ else{
 btn.classList.add('wrong');
 SFX.wrong();
 if(cfg.mode==='god')SFX.god();
-S.lives--;
+if(cfg.timer!==0)S.lives--;
 S.streak=0
 }
 updHud();
-if(S.lives<=0)return setTimeout(()=>end(T().lost),700);
+if(cfg.timer!==0&&S.lives<=0)return setTimeout(()=>end(T().lost),700);
 setTimeout(showQ,700);
 }
 
 function updHud(){
 $('score').textContent=S.score;
-$('lives').textContent='❤️'.repeat(Math.max(0,S.lives))+'🤍'.repeat(Math.max(0,3-S.lives));
-$('lives').setAttribute('aria-label',S.lives+' lives remaining');
+$('lives').textContent=cfg.timer===0?'∞':'❤️'.repeat(Math.max(0,S.lives))+'🤍'.repeat(Math.max(0,3-S.lives));
+$('lives').setAttribute('aria-label',cfg.timer===0?'Unlimited lives':S.lives+' lives remaining');
 $('streak-badge').textContent=T().streak+': '+S.streak;
 }
 
@@ -615,10 +631,10 @@ if(!S.locked){S.qLeft--}
 if(S.qLeft<=0&&!S.locked){
 S.locked=true;
 SFX.wrong();
-S.lives--;
+if(cfg.timer!==0)S.lives--;
 S.streak=0;
 updHud();
-if(S.lives<=0)return end(T().lost);
+if(cfg.timer!==0&&S.lives<=0)return end(T().lost);
 setTimeout(showQ,500)
 }
 }
@@ -643,6 +659,7 @@ $('menuwrap').classList.remove('hidden');
 }
 
 function start(){
+recentQuestions=[];
 audio();
 SFX.start();
 S={score:0,streak:0,correct:0,lives:3,left:cfg.timer,elapsed:0,over:false};
@@ -660,12 +677,22 @@ $('enter').onclick=()=>{
 audio();
 SFX.war();
 $('intro').classList.add('hidden');
-$('menuwrap').classList.remove('hidden')
+$('menuwrap').classList.remove('hidden');setPage('home');updateHomeScore();
 };
 $('start').onclick=start;
 $('back').onclick=()=>{SFX.tap();toMenu()};
 $('again').onclick=()=>{SFX.tap();toMenu()};
-buildMenu();
+
+function updateHomeScore(){$('home-total-score').textContent=localStorage.getItem('mathverseTotalScore')||'0'}
+function updateRangeLabels(){$('range-min-value').textContent=cfg.range.min;$('range-max-value').textContent=cfg.range.max;$('range-example').textContent=LANG==='hi'?'प्रश्नों में '+cfg.range.min+' से '+cfg.range.max+' तक की संख्याएँ होंगी':'Questions use numbers from '+cfg.range.min+' to '+cfg.range.max}
+function setPage(page){['home','play','train','lessons'].forEach(p=>{$(p+'-screen').classList.toggle('hidden',p!==page);$('nav-'+p).classList.toggle('active',p===page)});$('menu-pop').classList.add('hidden')}
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{SFX.tap();setPage(b.dataset.page)});
+['menu-toggle','play-menu-toggle','train-menu-toggle','lessons-menu-toggle'].forEach(id=>$(id).onclick=()=>{$('menu-pop').classList.toggle('hidden');SFX.tap()});
+$('share-link').onclick=()=>{if(navigator.share)navigator.share({title:'MATHVERSE',url:location.href}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(location.href);$('menu-pop').classList.add('hidden')};
+function syncRange(which){let mn=+$('range-min').value,mx=+$('range-max').value;if(mn>=mx){if(which==='min'){mn=mx-1;$('range-min').value=mn}else{mx=mn+1;$('range-max').value=mx}}cfg.range={min:mn,max:mx};updateRangeLabels()}
+$('range-min').oninput=()=>syncRange('min');$('range-max').oninput=()=>syncRange('max');
+
+updateHomeScore();buildMenu();
 </script>
 </body>
 </html>
