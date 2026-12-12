@@ -1000,8 +1000,12 @@ const CHARS=[
 {id:'usha',name:'USHA',file:'usha.png'}
 ];
 const CHAR_IMG={};
-CHARS.forEach(c=>{const im=new Image();im.onload=()=>{CHAR_IMG[c.id]=true;renderAll()};im.src=c.file});
-
+CHARS.forEach(c=>{
+  const im=new Image();
+  im.onload=()=>{CHAR_IMG[c.id]=true;renderAll()};
+  im.onerror=()=>console.error('Image nahi mili:', c.file);
+  im.src=c.file;
+});
 const PROF={char:'risha',mode:'character'};
 try{
 PROF.char=localStorage.getItem('mathverseChar')||'risha';
