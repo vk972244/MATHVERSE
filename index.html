@@ -54,8 +54,8 @@ animation:pulse 3s ease-in-out infinite alternate}
 #ground{position:absolute;left:12%;right:12%;top:285px;height:2px;background:linear-gradient(90deg,transparent,var(--edge),transparent);opacity:.8}
 .spark{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px rgba(184,137,43,.7);animation:rise 5s linear infinite}
 @keyframes rise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-520px);opacity:0}}
-#intro-logo{position:absolute;top:clamp(28px,7vh,64px);left:50%;transform:translateX(-50%);width:min(72%,280px);max-height:42%;height:auto;object-fit:contain;z-index:2;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
-#intro .tag,#intro .sub,#intro button{position:relative;z-index:2}
+#intro h1,#intro .tag,#intro .sub,#intro button{position:relative;z-index:2}
+#intro h1{font-family:var(--display);font-size:46px;font-weight:900;margin:6px 0;letter-spacing:5px;color:var(--ink);text-shadow:0 1px 0 rgba(255,240,200,.7),0 3px 6px rgba(80,50,15,.35);animation:rise-in 1s ease-out both}
 @keyframes rise-in{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
 #intro .tag{font-size:24px;font-weight:700;color:var(--burgundy);margin:6px 0;font-style:italic;animation:rise-in 1s .3s ease-out both}
 #intro .sub{font-size:16px;color:var(--ink-soft);margin-bottom:26px;animation:rise-in 1s .5s ease-out both}
@@ -281,7 +281,7 @@ filter:drop-shadow(0 1px 0 rgba(255,230,160,.5));
 #score{font-size:29px}
 #lives{font-size:24px}
 #question{font-size:44px}
-#intro-logo{width:min(68%,250px)}
+#intro h1{font-size:36px;letter-spacing:3px}
 .game-badge{font-size:12px;padding:6px 9px}
 .char-card .pf{width:72px;height:72px}
 }
@@ -290,7 +290,9 @@ filter:drop-shadow(0 1px 0 rgba(255,230,160,.5));
 <body>
 <div id="app">
 <div id="intro">
-<img id="intro-logo" src="icon.png" alt="MATHVERSE golden logo" width="512" height="512">
+<div id="sun"></div><div id="ground"></div>
+<div class="spark" style="left:12%;animation-delay:0s"></div><div class="spark" style="left:28%;animation-delay:1.2s"></div><div class="spark" style="left:46%;animation-delay:2.4s"></div><div class="spark" style="left:63%;animation-delay:.7s"></div><div class="spark" style="left:82%;animation-delay:3s"></div><div class="spark" style="left:92%;animation-delay:1.8s"></div>
+<h1>MATHVERSE <span style="font-size:22px;letter-spacing:2px;vertical-align:middle">1.2</span></h1>
 <div class="tag" id="tag"></div>
 <div class="sub" id="sub"></div>
 <button id="enter"></button>
