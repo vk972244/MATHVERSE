@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4505052351474371" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#7a2e1d">
 <title>MATHVERSE</title>
 <style>
 :root{
@@ -136,14 +140,11 @@ radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(60,25,8,.65) 100%),
 #c9a374
 }
 
-
 #home-screen,#play-screen,#train-screen,#lessons-screen{flex:1;min-height:0;display:flex;flex-direction:column}
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px}
 .topbar h2{margin:0;color:var(--burgundy);font-family:var(--display);letter-spacing:2px}
 .icon-menu{border:1px solid var(--edge);background:var(--paper-2);color:var(--ink);font-size:25px;width:42px;height:38px;border-radius:3px}
-.bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 10px 12px;border-top:1px solid var(--edge);background:rgba(235,227,208,.92)}
-.nav-btn{padding:10px 3px;border:1px solid var(--edge);border-radius:3px;background:var(--paper-2);color:var(--ink);font:15px var(--serif)}
-.nav-btn.active{background:var(--burgundy);color:#f6e6bd}
+.bottom-nav{display:none!important}
 .home-content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
 .home-score{font:700 64px var(--num);color:var(--burgundy);margin:10px}
 .home-label{font-size:18px;color:var(--ink-soft)}
@@ -154,12 +155,123 @@ radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(60,25,8,.65) 100%),
 #menu-pop .lang{flex:1;text-align:center;padding:8px}
 .range-control{padding:12px 4px 4px}
 .range-values{display:flex;justify-content:space-between;font-weight:700;color:var(--burgundy);font-size:17px;margin-bottom:10px}
-.dual-range{height:28px;position:relative;margin:0 8px}
-.dual-range .track{position:absolute;left:0;right:0;top:12px;height:4px;background:var(--paper-3);border:1px solid var(--edge);border-radius:4px}
-.dual-range input{position:absolute;inset:0;width:100%;height:28px;margin:0;background:none;pointer-events:none;appearance:none}
-.dual-range input::-webkit-slider-thumb{pointer-events:auto;appearance:none;width:18px;height:18px;border-radius:50%;background:var(--burgundy);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--edge);cursor:grab}
-.dual-range input::-moz-range-thumb{pointer-events:auto;width:15px;height:15px;border-radius:50%;background:var(--burgundy);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--edge);cursor:grab}
+.dual-range{height:36px;position:relative;margin:0 10px}
+.dual-range .track{position:absolute;left:0;right:0;top:15px;height:6px;background:var(--paper-3);border:1px solid var(--edge);border-radius:4px}
+.dual-range .tick{position:absolute;top:10px;width:2px;height:16px;background:var(--edge);transform:translateX(-1px)}
+.dual-range input{position:absolute;left:0;top:0;width:100%;height:36px;margin:0;padding:0;background:transparent;pointer-events:none;-webkit-appearance:none;appearance:none;outline:none}
+.dual-range input::-webkit-slider-runnable-track{background:transparent;height:36px;border:0}
+.dual-range input::-moz-range-track{background:transparent;border:0}
+.dual-range input::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:7px;border-radius:50%;background:var(--burgundy);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--edge);cursor:grab}
+.dual-range input::-moz-range-thumb{pointer-events:auto;width:20px;height:20px;border-radius:50%;background:var(--burgundy);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--edge);cursor:grab}
+.range-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);margin:6px 10px 0}
 .range-example{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:8px}
+
+/* ---------- LUXURY BUTTON FINISH: gold-edged, ivory and oxblood ---------- */
+.lang,.chip,.game-badge{
+background:linear-gradient(#fdf8ec,#eee0bc);
+color:#4f300f;
+border:1px solid #b8892b;
+border-radius:999px;
+letter-spacing:.4px;
+box-shadow:inset 0 1px 0 #fffaf0,0 2px 6px rgba(90,60,20,.28);
+transition:transform .12s ease,box-shadow .12s ease;
+}
+.lang.on,.chip.on{
+background:linear-gradient(#9a3d26,#5c1e10);
+color:#fbe9b8;
+border-color:#d9a94c;
+box-shadow:inset 0 1px 0 rgba(255,230,160,.45),inset 0 0 0 1px rgba(255,220,140,.25),0 3px 10px rgba(86,29,16,.45);
+}
+.chip:active,.lang:active{transform:scale(.97)}
+.start{
+border-radius:999px;
+border:1px solid #d9a94c;
+background:linear-gradient(#9a3d26,#5c1e10);
+color:#fbe9b8;
+letter-spacing:4px;
+text-shadow:0 1px 0 rgba(60,20,5,.6);
+box-shadow:inset 0 1px 0 rgba(255,230,160,.4),0 0 0 3px #5c1e10,0 0 0 4px #d9a94c,0 8px 18px rgba(60,25,5,.45);
+}
+.start:active{transform:translateY(1px) scale(.99)}
+.opt{
+border:1px solid #b8892b;
+border-radius:12px;
+background:linear-gradient(#fffaf0,#e9dcb9);
+color:#3a2814;
+box-shadow:inset 0 1px 0 #ffffff,inset 0 -2px 0 rgba(138,106,58,.25),0 5px 12px rgba(90,60,20,.3);
+}
+.opt.right{background:linear-gradient(#7d9d45,#4b6622);border-color:#d9a94c;color:#fff7dc}
+.opt.wrong{background:linear-gradient(#c04a35,#7e2415);border-color:#d9a94c;color:#fff1dc}
+.opt.none{letter-spacing:.5px;font-size:20px}
+#intro button{border-radius:999px;letter-spacing:4px;box-shadow:inset 0 1px 0 rgba(255,230,160,.4),0 0 0 3px #5c1e10,0 0 0 4px #d9a94c,0 8px 18px rgba(60,25,5,.45)}
+
+/* ---------- LUXURY HUD: time, score and lives as gold plaques ---------- */
+#hud>div{
+background:linear-gradient(#fffaf0,#eadcb4);
+border:1px solid #b8892b;
+border-radius:12px;
+padding:8px 10px 10px;
+box-shadow:inset 0 1px 0 #ffffff,inset 0 -2px 0 rgba(138,106,58,.22),0 4px 10px rgba(90,60,20,.22);
+}
+#hud span.lab{color:#8a5a1a;letter-spacing:3px;font-size:11px}
+#time{color:#4f300f;text-shadow:0 1px 0 rgba(255,245,215,.8)}
+#score{
+background:linear-gradient(#9a3d26,#5c1e10);
+-webkit-background-clip:text;background-clip:text;
+color:transparent;
+-webkit-text-fill-color:transparent;
+filter:drop-shadow(0 1px 0 rgba(255,230,160,.5));
+}
+#lives{color:#4f300f;text-shadow:0 1px 0 rgba(255,245,215,.8)}
+
+/* ---------- TOP RIGHT PROFILE ---------- */
+.topbar-right{display:flex;align-items:center;gap:8px}
+.profile-btn{width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #d9a94c;background:linear-gradient(#fdf8ec,#eee0bc);box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(90,60,20,.3);cursor:pointer;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease}
+.profile-btn:hover{transform:scale(1.06);box-shadow:inset 0 1px 0 #fff,0 0 0 2px #d9a94c,0 4px 12px rgba(90,60,20,.4)}
+.profile-btn svg,.profile-btn img{width:100%;height:100%;display:block;object-fit:cover}
+
+/* ---------- OVERLAYS (profile, statistics, feedback) ---------- */
+.overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(30,18,8,.6)}
+.ov-card{width:100%;max-width:360px;max-height:90vh;overflow-y:auto;border-radius:16px;background:linear-gradient(#fffaf0,#eadcb4);border:1px solid #b8892b;box-shadow:0 16px 40px rgba(20,10,0,.5);padding:18px}
+.ov-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.ov-head h2{margin:0;font-family:var(--display);letter-spacing:3px;font-size:17px;color:#7a2e1d}
+.ov-close{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid #b8892b;background:#fdf8ec;font-size:20px;line-height:1;color:#5c1e10;cursor:pointer}
+.ov-back{background:none;border:none;color:#7a2e1d;font-family:var(--serif);font-size:15px;cursor:pointer;padding:0;margin-bottom:10px}
+.pp-main{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pp-current{width:96px;height:96px;border-radius:50%;overflow:hidden;border:2px solid #d9a94c;box-shadow:0 4px 12px rgba(60,25,5,.35)}
+.pp-current img,.pp-current svg,.pf img,.pf svg{width:100%;height:100%;display:block;object-fit:cover}
+.pp-name{font-family:var(--display);letter-spacing:3px;color:#5c1e10;font-size:15px}
+.pbtn{width:100%;padding:12px 14px;border-radius:999px;border:1px solid #d9a94c;background:linear-gradient(#9a3d26,#5c1e10);color:#fbe9b8;font-family:var(--display);letter-spacing:2px;font-size:14px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,230,160,.4),0 5px 12px rgba(60,25,5,.35);transition:transform .12s ease}
+.pbtn:hover{transform:translateY(-1px)}
+.pbtn:active{transform:translateY(1px)}
+.pbtn.alt{background:linear-gradient(#fdf8ec,#eee0bc);color:#4f300f;border-color:#b8892b}
+.pp-row{display:flex;gap:8px;width:100%}
+.pp-row .pbtn{flex:1}
+.char-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.char-card{position:relative;border-radius:14px;border:1px solid #b8892b;background:linear-gradient(#fdf8ec,#eee0bc);padding:12px 8px 10px;text-align:center;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.char-card:hover{transform:translateY(-3px);box-shadow:0 8px 16px rgba(90,60,20,.3)}
+.char-card.on{border:2px solid #9a3d26;box-shadow:0 0 0 2px #d9a94c}
+.ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font:700 36px Georgia,serif;color:#5c1e10;background:linear-gradient(#fdf8ec,#eee0bc)}
+.char-card .pf{width:84px;height:84px;margin:0 auto;border-radius:50%;overflow:hidden;border:1px solid #d9a94c}
+.char-card b{display:block;margin-top:8px;letter-spacing:2px;font-family:var(--display);color:#4f300f;font-size:14px}
+.char-card small{display:block;margin-top:2px;color:#8a5a1a;letter-spacing:1px;font-size:12px}
+.char-card .check{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:#5c1e10;color:#fbe9b8;font-size:14px;line-height:24px;text-align:center;box-shadow:0 0 0 2px #d9a94c}
+.up-box{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.info-text{font-size:14px;color:#4f300f;text-align:center;margin:0;line-height:1.5}
+#up-canvas{width:240px;height:240px;max-width:100%;border-radius:50%;border:2px solid #d9a94c;background:#2a1b0e;touch-action:none;cursor:grab;box-shadow:0 6px 16px rgba(60,25,5,.35)}
+.up-zoom{display:flex;align-items:center;gap:10px;width:100%;font-size:14px;color:#4f300f}
+.up-zoom input{flex:1}
+.up-err{color:#9b2d20;font-size:14px;text-align:center;min-height:18px;margin:0}
+.privacy{font-size:12px;color:#6b4f2e;text-align:center;margin:6px 0 0;line-height:1.5}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.stat-grid div{background:linear-gradient(#fdf8ec,#eee0bc);border:1px solid #b8892b;border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;color:#6b4f2e}
+.stat-grid b{display:block;font-size:22px;color:#7a2e1d}
+.ach-title{font-family:var(--display);font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#8a5a1a;margin:8px 0 4px}
+.ach{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(138,106,58,.35);font-size:15px;color:#3a2814}
+.ach span.st{font-size:13px;color:#8a5a1a}
+.ach span.st.done{color:#55702a;font-weight:700}
+#fb-text{width:100%;min-height:120px;border-radius:10px;border:1px solid #b8892b;background:#fffaf0;padding:10px;font-family:var(--serif);font-size:15px;color:#3a2814;resize:vertical}
+.fb-status{font-size:13px;color:#55702a;min-height:18px;margin:6px 0 0;text-align:center}
 
 @media(max-width:360px){
 #hud{padding-left:9px;padding-right:9px}
@@ -170,6 +282,7 @@ radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(60,25,8,.65) 100%),
 #question{font-size:44px}
 #intro h1{font-size:36px;letter-spacing:3px}
 .game-badge{font-size:12px;padding:6px 9px}
+.char-card .pf{width:72px;height:72px}
 }
 </style>
 </head>
@@ -185,16 +298,18 @@ radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(60,25,8,.65) 100%),
 </div>
 
 <div id="menuwrap" class="hidden" style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative">
-<div id="home-screen"><div class="topbar"><h2>MATHVERSE</h2><button class="icon-menu" id="menu-toggle">⋮</button></div><div class="home-content"><div class="home-label" id="home-score-label">Total Score</div><div class="home-score" id="home-total-score">0</div></div></div>
-<div id="play-screen" class="hidden"><div class="topbar"><h2 id="play-title">PLAY</h2><button class="icon-menu" id="play-menu-toggle">⋮</button></div>
+<div id="play-screen"><div class="topbar"><h2 id="play-title">PLAY</h2><div class="topbar-right"><button class="profile-btn" id="profile-btn" aria-label="Profile"></button><button class="icon-menu" id="play-menu-toggle" aria-label="Menu">⋮</button></div></div>
 <div id="menu" style="flex:1;overflow-y:auto;padding:6px 14px 14px">
 <h3 id="h_mode"></h3><div class="row" id="modes"></div><h3 id="h_ops">SEGMENTS</h3><div class="row" id="ops"></div><h3 id="h_timer"></h3><div class="row" id="timers"></div><h3 id="h_range"></h3>
-<div class="range-control"><div class="range-values"><span id="range-min-value">1</span><span id="range-max-value">100</span></div><div class="dual-range"><div class="track"></div><input id="range-min" type="range" min="1" max="500" value="1"><input id="range-max" type="range" min="1" max="500" value="100"></div><div class="range-example" id="range-example"></div></div>
+<div class="range-control"><div class="range-values"><span id="range-min-value">1</span><span id="range-max-value">50</span></div><div class="dual-range"><div class="track"></div><span class="tick" style="left:20%"></span><span class="tick" style="left:40%"></span><span class="tick" style="left:60%"></span><span class="tick" style="left:80%"></span><input id="range-min" type="range" min="1" max="50" value="1"><input id="range-max" type="range" min="1" max="50" value="50"></div><div class="range-ticks"><span>1</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div><div class="range-example" id="range-example"></div></div>
 <button class="start" id="start"></button></div></div>
-<div id="train-screen" class="hidden"><div class="topbar"><h2>TRAIN</h2><button class="icon-menu" id="train-menu-toggle">⋮</button></div><div class="empty-page" id="train-empty">Coming soon</div></div>
-<div id="lessons-screen" class="hidden"><div class="topbar"><h2>LESSONS</h2><button class="icon-menu" id="lessons-menu-toggle">⋮</button></div><div class="empty-page" id="lessons-empty">Coming soon</div></div>
-<div class="bottom-nav"><button class="nav-btn active" data-page="home" id="nav-home">Home</button><button class="nav-btn" data-page="play" id="nav-play">Play</button><button class="nav-btn" data-page="train" id="nav-train">Train</button><button class="nav-btn" data-page="lessons" id="nav-lessons">Lessons</button></div>
-<div id="menu-pop" class="hidden"><div class="langrow"><button class="lang on" data-l="en">English</button><button class="lang" data-l="hi">हिंदी</button></div><a href="Privacy.html">Privacy Policy</a><a href="Terms.html">Terms and Conditions</a><button id="share-link">Share</button></div></div>
+<div id="menu-pop" class="hidden"><div class="langrow"><button class="lang on" data-l="en">English</button><button class="lang" data-l="hi">हिंदी</button></div><button id="m-stats">Statistics &amp; Achievements</button><button id="m-feedback">Feedback &amp; Support</button><a id="m-privacy" href="Privacy.html">Privacy Policy</a><a id="m-terms" href="Terms.html">Terms and Conditions</a><button id="share-link">Share</button><button id="m-exit">Exit</button></div>
+</div>
+
+<div id="profile-pop" class="overlay hidden"><div class="ov-card" role="dialog" aria-modal="true" aria-labelledby="pp-title"><div class="ov-head"><h2 id="pp-title">MY PROFILE</h2><button class="ov-close" id="pp-close" aria-label="Close">×</button></div><div id="pp-body"></div></div></div>
+
+<div id="info-pop" class="overlay hidden"><div class="ov-card" role="dialog" aria-modal="true" aria-labelledby="info-title"><div class="ov-head"><h2 id="info-title"></h2><button class="ov-close" id="info-close" aria-label="Close">×</button></div><div id="info-body"></div></div></div>
+
 <div id="game" class="hidden">
 <div id="hud">
 <div>
@@ -258,7 +373,7 @@ tag:'तैयार हो, योद्धा?',
 sub:'हर हर महादेव! दिमाग की तलवार से गणित जीतो',
 enter:'युद्ध शुरू',
 mode:'मोड',
-ops:{add:'जोड़ +',sub:'घटाव −',mul:'गुणा ×',div:'भाग ÷',sq:'वर्ग',cu:'घन',pct:'प्रतिशत',rat:'रेशियो'},
+ops:{add:'जोड़ +',sub:'घटाव −',mul:'गुणा ×',div:'भाग ÷',sq:'वर्ग',cu:'घन',pct:'प्रतिशत',rat:'रेशियो',bank:'बैंक'},
 timer:'टाइमर',range:'नंबर रेंज',to:'से',trange:'',
 start:'शुरू',time:'समय',score:'स्कोर',lives:'ज़िंदगी',
 again:'फिर खेलें',none:'इनमें से कोई नहीं',unl:'अनलिमिटेड',
@@ -273,7 +388,7 @@ tag:'Ready, warrior?',
 sub:'Har Har Mahadev! Conquer maths with the sword of your mind',
 enter:'BEGIN BATTLE',
 mode:'Mode',
-ops:{add:'Add +',sub:'Subtract −',mul:'Multiply ×',div:'Divide ÷',sq:'Square',cu:'Cube',pct:'Percentage',rat:'Ratio'},
+ops:{add:'Add +',sub:'Subtract −',mul:'Multiply ×',div:'Divide ÷',sq:'Square',cu:'Cube',pct:'Percentage',rat:'Ratio',bank:'Bank'},
 timer:'Timer',range:'Number range',to:'to',trange:'',
 start:'START',time:'Time',score:'Score',lives:'Lives',
 again:'PLAY AGAIN',none:'None of the above',unl:'Unlimited',
@@ -304,16 +419,9 @@ const TIMERS=[
 let cfg={
 mode:'easy',
 timer:60,
-range:{min:1,max:100},
+range:{min:1,max:50},
 ops:new Set(['add','sub','mul','div','sq','cu','pct','rat'])
 };
-
-const RANGES=[
-{min:1,max:10,label:'1–10'},
-{min:10,max:20,label:'10–20'},
-{min:20,max:30,label:'20–30'},
-{min:30,max:40,label:'30–40'}
-];
 
 function chips(id,items,isOn,click){
 const box=$(id);
@@ -346,6 +454,13 @@ $('l_time').textContent=t.time;
 $('l_score').textContent=t.score;
 $('l_lives').textContent=t.lives;
 
+$('m-stats').textContent=LANG==='hi'?'आंकड़े और उपलब्धियाँ':'Statistics & Achievements';
+$('m-feedback').textContent=LANG==='hi'?'फ़ीडबैक और सहायता':'Feedback & Support';
+$('m-privacy').textContent=LANG==='hi'?'गोपनीयता नीति':'Privacy Policy';
+$('m-terms').textContent=LANG==='hi'?'नियम और शर्तें':'Terms and Conditions';
+$('share-link').textContent=LANG==='hi'?'शेयर करें':'Share';
+$('m-exit').textContent=LANG==='hi'?'बाहर निकलें':'Exit';
+
 chips('modes',
 Object.keys(MODES).map(k=>({k,label:t.modes[k]})),
 i=>cfg.mode===i.k,
@@ -368,12 +483,6 @@ i=>cfg.timer===i.s,
 i=>cfg.timer=i.s
 );
 
-chips('ranges',
-RANGES,
-i=>cfg.range.min===i.min&&cfg.range.max===i.max,
-i=>cfg.range={min:i.min,max:i.max}
-);
-
 document.querySelectorAll('.lang').forEach(l=>
 l.classList.toggle('on',l.dataset.l===LANG)
 );
@@ -383,7 +492,8 @@ document.querySelectorAll('.lang').forEach(l=>
 l.onclick=()=>{
 LANG=l.dataset.l;
 SFX.tap();
-buildMenu()
+buildMenu();
+renderAll();
 }
 );
 
@@ -419,6 +529,7 @@ return a
 function makeQuestion(){
 const ops=[...cfg.ops];
 const op=ops[rnd(0,ops.length-1)];
+if(op==='bank')return bankQuestion();
 const lo=cfg.range.min;
 const hi=cfg.range.max;
 const m=cfg.mode;
@@ -554,6 +665,105 @@ opts[i]=w;correct=4
 return{text,opts:opts.map(String),correct}
 }
 
+/* Bank simplification: exam-style BODMAS. Level follows the mode:
+   easy = Clerk, normal = RRB PO / IBPS PO, god = calculative (hardest). */
+const BANK_LVL={
+easy:{en:'Clerk level',hi:'क्लर्क लेवल'},
+normal:{en:'RRB PO / IBPS PO level',hi:'RRB PO / IBPS PO लेवल'},
+god:{en:'Calculative · God of War',hi:'कैल्कुलेटिव · गॉड ऑफ वॉर'}
+};
+
+function bankTerm(m){
+if(m==='easy'){
+const k=rnd(0,2);
+if(k===0){const a=rnd(2,12),b=rnd(2,12);return{t:a+' × '+b,v:a*b}}
+if(k===1){const d=rnd(2,12),q=rnd(2,20);return{t:(q*d)+' ÷ '+d,v:q}}
+const n=rnd(3,60);return{t:String(n),v:n}
+}
+if(m==='normal'){
+const k=rnd(0,4);
+if(k===0){const n=rnd(5,25);return{t:'√'+(n*n),v:n}}
+if(k===1){const p=[10,15,20,25,30,40,50,60,75][rnd(0,8)],b=rnd(4,40)*20;return{t:p+'% of '+b,v:b*p/100}}
+if(k===2){const f=[[1,2],[1,3],[1,4],[3,4],[2,5],[3,5]][rnd(0,5)],b=rnd(2,30)*60;return{t:f[0]+'/'+f[1]+' of '+b,v:b*f[0]/f[1]}}
+if(k===3){const a=rnd(3,20),b=rnd(2,12),c=rnd(2,9);return{t:'('+a+' + '+b+') × '+c,v:(a+b)*c}}
+const d=rnd(4,16),q=rnd(5,30);return{t:(q*d)+' ÷ '+d,v:q}
+}
+const k=rnd(0,5);
+if(k===0){const a=rnd(11,39),b=rnd(11,39);return{t:a+' × '+b,v:a*b}}
+if(k===1){const n=rnd(12,40);return{t:n+'²',v:n*n}}
+if(k===2){const n=rnd(4,12);return{t:n+'³',v:n*n*n}}
+if(k===3){const n=rnd(15,45);return{t:'√'+(n*n),v:n}}
+if(k===4){const d=rnd(12,30),q=rnd(20,90);return{t:(q*d)+' ÷ '+d,v:q}}
+const a=rnd(10,200)*2;return{t:a+' × 0.5',v:a*0.5}
+}
+
+/* Both sides carry numbers: "known terms + ? = term + term", solve for ? */
+function bankBoth(m){
+let guard=0;
+while(guard++<40){
+const n=m==='god'?3:2;
+let text='',known=0;
+for(let i=0;i<n;i++){
+const tm=bankTerm(m);
+text+=(i?' + ':'')+tm.t;known+=tm.v;
+}
+const r1=bankTerm(m),r2=bankTerm(m);
+const x=+(r1.v+r2.v-known).toFixed(2);
+if(x<=0)continue;
+const full=text+' + ? = '+r1.t+' + '+r2.t;
+return Object.assign(buildOptions(full,x),{bank:m});
+}
+return bankMissing(m);
+}
+
+/* Missing-number questions (the "?" style common in RRB PO / IBPS PO papers) */
+function bankMissing(m){
+const k=rnd(0,2);
+let text,ans;
+if(k===0){
+const a=rnd(3,25),x=rnd(4,60),b=rnd(5,80),plus=Math.random()<.5;
+const c=plus?x*a+b:x*a-b;
+text='? × '+a+(plus?' + ':' − ')+b+' = '+c;ans=x;
+}
+else if(k===1){
+const a=rnd(3,15),q=rnd(4,40),b=rnd(5,60);
+text='? ÷ '+a+' + '+b+' = '+(q+b);ans=q*a;
+}
+else{
+const x=rnd(5,90),b=rnd(4,30)*100;
+text='? % of '+b+' = '+(x*b/100);ans=x;
+}
+return Object.assign(buildOptions(text,ans),{bank:m||'normal'});
+}
+
+function bankQuestion(){
+const m=cfg.mode;
+/* mix of the three styles: plain expression, missing "?" term, and "?" with numbers on both sides */
+if(m==='easy'){
+const r=Math.random();
+if(r<.3)return bankMissing(m);
+if(r<.5)return bankBoth(m);
+}else{
+const r=Math.random();
+if(r<1/3)return bankMissing(m);
+if(r<2/3)return bankBoth(m);
+}
+const n=m==='easy'?rnd(2,3):m==='normal'?rnd(3,4):rnd(3,5);
+let text='',ans=0;
+for(let i=0;i<n;i++){
+const tm=bankTerm(m);
+if(i===0){text=tm.t;ans=tm.v}
+else{
+const plus=Math.random()<.5;
+text+=(plus?' + ':' − ')+tm.t;
+ans+=plus?tm.v:-tm.v;
+}
+}
+const q=buildOptions(text+' = ?',+ans.toFixed(2));
+q.bank=m;
+return q;
+}
+
 let recentQuestions=[];
 function showQ(){
 let candidate=makeQuestion(),tries=0;
@@ -566,7 +776,7 @@ box.innerHTML='';
 S.q.opts.forEach((o,i)=>box.appendChild(optBtn(o,i)));
 box.appendChild(optBtn(T().none,4,true));
 S.qLeft=MODES[cfg.mode].secs;
-$('lvl').textContent=S.q.isRatio?(LANG==='hi'?'अनुपात ज्ञात करें':'Find the Ratio'):digitsNow()+' '+T().dig;
+$('lvl').textContent=S.q.bank?BANK_LVL[S.q.bank][LANG]:S.q.isRatio?(LANG==='hi'?'अनुपात ज्ञात करें':'Find the Ratio'):digitsNow()+' '+T().dig;
 $('mode-badge').textContent=LANG==='hi'?T().modes[cfg.mode]+' मोड':T().modes[cfg.mode]+' Mode';
 $('streak-badge').textContent=T().streak+': '+S.streak;
 }
@@ -591,6 +801,7 @@ if(ok){
 SFX.right();
 S.score+=10+S.streak;
 S.streak++;
+S.maxStreak=Math.max(S.maxStreak||0,S.streak);
 S.correct++
 }
 else{
@@ -639,9 +850,26 @@ setTimeout(showQ,500)
 }
 }
 
+/* ---------- STATISTICS (saved on this device only) ---------- */
+function getStats(){
+try{return Object.assign({games:0,best:0,bestStreak:0,correct:0},JSON.parse(localStorage.getItem('mathverseStats'))||{})}
+catch(e){return {games:0,best:0,bestStreak:0,correct:0}}
+}
+function recordGame(){
+if(!S||S.recorded)return;
+S.recorded=true;
+const st=getStats();
+st.games++;
+st.best=Math.max(st.best,S.score);
+st.bestStreak=Math.max(st.bestStreak,S.maxStreak||0);
+st.correct+=S.correct;
+try{localStorage.setItem('mathverseStats',JSON.stringify(st))}catch(e){}
+}
+
 function end(why){
 S.over=true;
 clearInterval(S.iv);
+recordGame();
 SFX.over();
 $('game').classList.add('hidden');
 $('over').classList.remove('hidden');
@@ -651,7 +879,7 @@ document.body.classList.remove('god');
 }
 
 function toMenu(){
-if(S){S.over=true;clearInterval(S.iv)}
+if(S){recordGame();S.over=true;clearInterval(S.iv)}
 document.body.classList.remove('god');
 $('game').classList.add('hidden');
 $('over').classList.add('hidden');
@@ -662,7 +890,7 @@ function start(){
 recentQuestions=[];
 audio();
 SFX.start();
-S={score:0,streak:0,correct:0,lives:3,left:cfg.timer,elapsed:0,over:false};
+S={score:0,streak:0,maxStreak:0,correct:0,lives:3,left:cfg.timer,elapsed:0,over:false};
 document.body.classList.toggle('god',cfg.mode==='god');
 $('menuwrap').classList.add('hidden');
 $('over').classList.add('hidden');
@@ -677,22 +905,406 @@ $('enter').onclick=()=>{
 audio();
 SFX.war();
 $('intro').classList.add('hidden');
-$('menuwrap').classList.remove('hidden');setPage('home');updateHomeScore();
+$('menuwrap').classList.remove('hidden');setPage('play');
 };
 $('start').onclick=start;
 $('back').onclick=()=>{SFX.tap();toMenu()};
 $('again').onclick=()=>{SFX.tap();toMenu()};
 
-function updateHomeScore(){$('home-total-score').textContent=localStorage.getItem('mathverseTotalScore')||'0'}
 function updateRangeLabels(){$('range-min-value').textContent=cfg.range.min;$('range-max-value').textContent=cfg.range.max;$('range-example').textContent=LANG==='hi'?'प्रश्नों में '+cfg.range.min+' से '+cfg.range.max+' तक की संख्याएँ होंगी':'Questions use numbers from '+cfg.range.min+' to '+cfg.range.max}
-function setPage(page){['home','play','train','lessons'].forEach(p=>{$(p+'-screen').classList.toggle('hidden',p!==page);$('nav-'+p).classList.toggle('active',p===page)});$('menu-pop').classList.add('hidden')}
-document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{SFX.tap();setPage(b.dataset.page)});
-['menu-toggle','play-menu-toggle','train-menu-toggle','lessons-menu-toggle'].forEach(id=>$(id).onclick=()=>{$('menu-pop').classList.toggle('hidden');SFX.tap()});
-$('share-link').onclick=()=>{if(navigator.share)navigator.share({title:'MATHVERSE',url:location.href}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(location.href);$('menu-pop').classList.add('hidden')};
-function syncRange(which){let mn=+$('range-min').value,mx=+$('range-max').value;if(mn>=mx){if(which==='min'){mn=mx-1;$('range-min').value=mn}else{mx=mn+1;$('range-max').value=mx}}cfg.range={min:mn,max:mx};updateRangeLabels()}
+function setPage(page){$('play-screen').classList.toggle('hidden',page!=='play');$('menu-pop').classList.add('hidden')}
+['play-menu-toggle'].forEach(id=>$(id).onclick=()=>{$('menu-pop').classList.toggle('hidden');SFX.tap()});
+$('share-link').onclick=()=>{if(navigator.share)navigator.share({title:'MATHVERSE',url:location.href}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).catch(()=>{});$('menu-pop').classList.add('hidden')};
+function syncRange(which){
+let mn=+$('range-min').value,mx=+$('range-max').value;
+if(mn>=mx){
+if(which==='min'){mn=Math.max(1,mx-1);$('range-min').value=mn}
+else{mx=mn+1;if(mx>50){mx=50;mn=49;$('range-min').value=mn}$('range-max').value=mx}
+}
+/* keep the thumb that sits near the right end grabbable */
+$('range-min').style.zIndex=mn>=45?5:3;
+$('range-max').style.zIndex=mn>=45?3:5;
+cfg.range={min:mn,max:mx};updateRangeLabels()
+}
 $('range-min').oninput=()=>syncRange('min');$('range-max').oninput=()=>syncRange('max');
 
-updateHomeScore();buildMenu();
+/* ---------- MENU ITEMS: statistics, feedback, exit ---------- */
+function openInfo(title,html){
+$('info-title').textContent=title;
+$('info-body').innerHTML=html;
+$('info-pop').classList.remove('hidden');
+}
+function closeInfo(){$('info-pop').classList.add('hidden')}
+
+$('m-stats').onclick=()=>{
+SFX.tap();
+$('menu-pop').classList.add('hidden');
+const st=getStats();
+const ach=[
+{en:'First Battle',hi:'पहली लड़ाई',ok:st.games>=1},
+{en:'Five in a Row',hi:'लगातार पाँच सही',ok:st.bestStreak>=5},
+{en:'Century',hi:'सौ अंक',ok:st.best>=100},
+{en:'Veteran: 10 battles',hi:'योद्धा: 10 युद्ध',ok:st.games>=10}
+];
+const lab=LANG==='hi'
+?{games:'कुल खेल',best:'सबसे ज़्यादा स्कोर',streak:'सबसे लंबी लकीर',correct:'कुल सही जवाब',ach:'उपलब्धियाँ',done:'मिल गई',lock:'अभी नहीं'}
+:{games:'Games played',best:'Best score',streak:'Best streak',correct:'Total correct',ach:'Achievements',done:'Unlocked',lock:'Locked'};
+openInfo(LANG==='hi'?'आंकड़े और उपलब्धियाँ':'Statistics & Achievements',
+'<div class="stat-grid">'+
+'<div>'+lab.games+'<b>'+st.games+'</b></div>'+
+'<div>'+lab.best+'<b>'+st.best+'</b></div>'+
+'<div>'+lab.streak+'<b>'+st.bestStreak+'</b></div>'+
+'<div>'+lab.correct+'<b>'+st.correct+'</b></div>'+
+'</div>'+
+'<div class="ach-title">'+lab.ach+'</div>'+
+ach.map(a=>'<div class="ach"><span>'+(LANG==='hi'?a.hi:a.en)+'</span><span class="st'+(a.ok?' done':'')+'">'+(a.ok?lab.done:lab.lock)+'</span></div>').join('')
+);
+};
+
+$('m-feedback').onclick=()=>{
+SFX.tap();
+$('menu-pop').classList.add('hidden');
+openInfo(LANG==='hi'?'फ़ीडबैक और सहायता':'Feedback & Support',
+'<p class="info-text">'+(LANG==='hi'?'अपना सुझाव या समस्या नीचे लिखिए। फिर कॉपी बटन दबाकर उसे हमें भेजिए।':'Write your suggestion or problem below, then tap Copy and send it to us.')+'</p>'+
+'<textarea id="fb-text" maxlength="1000" placeholder="'+(LANG==='hi'?'यहाँ लिखें...':'Type here...')+'"></textarea>'+
+'<div class="pp-row" style="margin-top:10px"><button class="pbtn" id="fb-copy">'+(LANG==='hi'?'कॉपी करें':'Copy')+'</button></div>'+
+'<p class="fb-status" id="fb-status"></p>'
+);
+$('fb-copy').onclick=()=>{
+const txt=$('fb-text').value.trim();
+const status=$('fb-status');
+if(!txt){status.textContent=LANG==='hi'?'पहले कुछ लिखिए।':'Please write something first.';return}
+const done=()=>{status.textContent=LANG==='hi'?'कॉपी हो गया!':'Copied!'};
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(txt).then(done).catch(()=>{$('fb-text').select();status.textContent=LANG==='hi'?'हाथ से कॉपी करें।':'Copy it manually.'});
+}else{$('fb-text').select();status.textContent=LANG==='hi'?'हाथ से कॉपी करें।':'Copy it manually.'}
+};
+};
+
+$('m-exit').onclick=()=>{
+SFX.tap();
+$('menu-pop').classList.add('hidden');
+if(S){recordGame();S.over=true;clearInterval(S.iv)}
+document.body.classList.remove('god');
+$('game').classList.add('hidden');
+$('over').classList.add('hidden');
+$('menuwrap').classList.add('hidden');
+$('intro').classList.remove('hidden');
+};
+
+/* ---------- PROFILE: character, photo upload, IndexedDB storage ---------- */
+const CHARS=[
+{id:'risha',name:'RISHA',file:'risha.png'},
+{id:'harsh',name:'HARSH',file:'harsh.png'},
+{id:'heena',name:'HEENA',file:'heena.png'},
+{id:'usha',name:'USHA',file:'usha.png'}
+];
+const CHAR_IMG={};
+CHARS.forEach(c=>{const im=new Image();im.onload=()=>{CHAR_IMG[c.id]=true;renderAll()};im.src=c.file});
+
+const PROF={char:'risha',mode:'character'};
+try{
+PROF.char=localStorage.getItem('mathverseChar')||'risha';
+PROF.mode=localStorage.getItem('mathverseMode')||'character';
+}catch(e){}
+if(!CHARS.some(c=>c.id===PROF.char))PROF.char='risha';
+let PHOTO_URL=null;
+let CURVIEW='home';
+let UP={img:null,url:null,zoom:1,ox:0,oy:0,err:''};
+
+const PP={
+en:{title:'MY PROFILE',choose:'Choose Your Character',upload:'Upload Your Photo',back:'Back',pick:'Choose Image',apply:'Apply Photo',cancel:'Cancel',change:'Change Photo',remove:'Remove Photo',def:'Return to Default Character',zoom:'Zoom',
+formats:'Formats: JPG, JPEG, PNG, WEBP. Maximum size: 5 MB.',
+privacy:'Your profile photo stays on this device and is not shared with other players. It will not move automatically to another device or browser, because MATHVERSE does not have accounts or cloud storage.',
+badType:'Only JPG, JPEG, PNG or WEBP files are allowed.',
+badSize:'This file is larger than 5 MB. Please choose a smaller file.',
+badLoad:'This file could not be opened. Please try another one.',
+saveErr:'The photo could not be saved. Please check browser storage.',
+current:'Current profile',yourPhoto:'Your photo',dirLabel:'Direction'},
+hi:{title:'मेरी प्रोफ़ाइल',choose:'अपना किरदार चुनें',upload:'अपनी फ़ोटो अपलोड करें',back:'वापस',pick:'फ़ोटो चुनें',apply:'फ़ोटो लगाएँ',cancel:'रद्द करें',change:'फ़ोटो बदलें',remove:'फ़ोटो हटाएँ',def:'डिफ़ॉल्ट किरदार पर वापस',zoom:'ज़ूम',
+formats:'फ़ॉर्मेट: JPG, JPEG, PNG, WEBP। अधिकतम साइज़: 5 MB।',
+privacy:'आपकी प्रोफ़ाइल फ़ोटो इसी डिवाइस पर रहती है और दूसरे खिलाड़ियों के साथ साझा नहीं होती। ये अपने-आप दूसरे डिवाइस या ब्राउज़र में नहीं जाएगी, क्योंकि MATHVERSE में अभी अकाउंट या क्लाउड स्टोरेज नहीं है।',
+badType:'सिर्फ़ JPG, JPEG, PNG या WEBP फ़ाइल चुनें।',
+badSize:'फ़ाइल 5 MB से बड़ी है। छोटी फ़ाइल चुनें।',
+badLoad:'ये फ़ाइल नहीं खुल पाई। कोई दूसरी फ़ाइल चुनें।',
+saveErr:'फ़ोटो सेव नहीं हो पाई। ब्राउज़र स्टोरेज जाँचें।',
+current:'मौजूदा प्रोफ़ाइल',yourPhoto:'आपकी फ़ोटो',dirLabel:'दिशा'}
+};
+
+function charOf(id){return CHARS.find(c=>c.id===id)||CHARS[0]}
+function portrait(c){return CHAR_IMG[c.id]?'<img src="'+c.file+'" alt="'+c.name+'">':'<div class="ph">'+c.name[0]+'</div>'}
+function currentAvatarHTML(){
+if(PROF.mode==='photo'&&PHOTO_URL)return '<img src="'+PHOTO_URL+'" alt="">';
+return portrait(charOf(PROF.char))
+}
+function saveProf(){
+try{localStorage.setItem('mathverseChar',PROF.char);localStorage.setItem('mathverseMode',PROF.mode)}catch(e){}
+}
+
+/* IndexedDB: the photo is stored as a small resized blob, never in localStorage */
+const DB_NAME='mathverse',DB_STORE='profile';
+function openDB(){
+return new Promise((res,rej)=>{
+if(!window.indexedDB)return rej(new Error('no indexeddb'));
+const r=indexedDB.open(DB_NAME,1);
+r.onupgradeneeded=()=>r.result.createObjectStore(DB_STORE);
+r.onsuccess=()=>res(r.result);
+r.onerror=()=>rej(r.error);
+})
+}
+function dbOp(mode,fn){
+return openDB().then(db=>new Promise((res,rej)=>{
+const tx=db.transaction(DB_STORE,mode);
+const req=fn(tx.objectStore(DB_STORE));
+tx.oncomplete=()=>{db.close();res(req?req.result:undefined)};
+tx.onerror=()=>{db.close();rej(tx.error)};
+tx.onabort=()=>{db.close();rej(tx.error)};
+}))
+}
+const putPhoto=blob=>dbOp('readwrite',st=>st.put(blob,'photo'));
+const getPhoto=()=>dbOp('readonly',st=>st.get('photo'));
+const delPhoto=()=>dbOp('readwrite',st=>st.delete('photo'));
+
+function setPhotoURL(blob){
+if(PHOTO_URL)URL.revokeObjectURL(PHOTO_URL);
+PHOTO_URL=blob?URL.createObjectURL(blob):null;
+}
+
+function selectChar(id){
+PROF.mode='character';
+PROF.char=id;
+saveProf();
+SFX.tap();
+closeProfile();
+renderAll();
+}
+
+function removePhoto(){
+SFX.tap();
+delPhoto().catch(()=>{});
+setPhotoURL(null);
+PROF.mode='character';
+saveProf();
+renderAll();
+renderProfileBody();
+}
+
+function setDefault(){
+SFX.tap();
+delPhoto().catch(()=>{});
+setPhotoURL(null);
+PROF.char='risha';
+PROF.mode='character';
+saveProf();
+closeProfile();
+renderAll();
+}
+
+/* ----- upload geometry: a 240px circular preview, cover-fit with zoom and pan ----- */
+function geom(W){
+const w=UP.img.naturalWidth,h=UP.img.naturalHeight;
+const base=Math.max(W/w,W/h)*UP.zoom;
+const dw=w*base,dh=h*base;
+const mx=Math.max(0,(dw-W)/2),my=Math.max(0,(dh-W)/2);
+UP.ox=Math.min(mx,Math.max(-mx,UP.ox));
+UP.oy=Math.min(my,Math.max(-my,UP.oy));
+return{dw,dh,x:(W-dw)/2+UP.ox,y:(W-dh)/2+UP.oy};
+}
+function drawUp(){
+const c=$('up-canvas');
+if(!c||!UP.img)return;
+const ctx=c.getContext('2d');
+const g=geom(240);
+ctx.clearRect(0,0,240,240);
+ctx.drawImage(UP.img,g.x,g.y,g.dw,g.dh);
+}
+function bindCanvas(){
+const c=$('up-canvas');
+if(!c)return;
+let drag=false,sx=0,sy=0,ox0=0,oy0=0;
+c.onpointerdown=e=>{drag=true;sx=e.clientX;sy=e.clientY;ox0=UP.ox;oy0=UP.oy;c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{
+if(!drag)return;
+const k=240/c.getBoundingClientRect().width;
+UP.ox=ox0+(e.clientX-sx)*k;
+UP.oy=oy0+(e.clientY-sy)*k;
+drawUp()
+};
+c.onpointerup=c.onpointercancel=()=>{drag=false};
+drawUp();
+}
+
+function handleFile(f){
+if(!f)return;
+const okType=['image/jpeg','image/png','image/webp'].includes(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name);
+if(!okType){UP.err=PP[LANG].badType;renderProfileBody();return}
+if(f.size>5*1024*1024){UP.err=PP[LANG].badSize;renderProfileBody();return}
+const url=URL.createObjectURL(f);
+const img=new Image();
+img.onload=()=>{
+if(UP.url)URL.revokeObjectURL(UP.url);
+UP={img,url,zoom:1,ox:0,oy:0,err:''};
+renderProfileBody();
+};
+img.onerror=()=>{
+URL.revokeObjectURL(url);
+UP.err=PP[LANG].badLoad;
+renderProfileBody();
+};
+img.src=url;
+}
+
+function applyPhoto(){
+if(!UP.img)return;
+const k=512/240;
+const c2=document.createElement('canvas');
+c2.width=c2.height=512;
+const g=geom(240);
+c2.getContext('2d').drawImage(UP.img,g.x*k,g.y*k,g.dw*k,g.dh*k);
+c2.toBlob(async blob=>{
+if(!blob){UP.err=PP[LANG].saveErr;renderProfileBody();return}
+try{
+await putPhoto(blob);
+setPhotoURL(blob);
+PROF.mode='photo';
+saveProf();
+SFX.right();
+resetUpload();
+CURVIEW='home';
+closeProfile();
+renderAll();
+}catch(e){
+UP.err=PP[LANG].saveErr;
+renderProfileBody();
+}
+},'image/jpeg',0.9);
+}
+
+function resetUpload(){
+if(UP.url)URL.revokeObjectURL(UP.url);
+UP={img:null,url:null,zoom:1,ox:0,oy:0,err:''};
+}
+
+function openProfile(view){
+CURVIEW=view||'home';
+$('profile-pop').classList.remove('hidden');
+renderProfileBody();
+}
+function closeProfile(){
+$('profile-pop').classList.add('hidden');
+CURVIEW='home';
+resetUpload();
+}
+
+function renderProfileBody(){
+const p=PP[LANG],b=$('pp-body');
+$('pp-title').textContent=p.title;
+let html='';
+if(CURVIEW==='home'){
+const cur=charOf(PROF.char);
+const label=PROF.mode==='photo'&&PHOTO_URL?p.yourPhoto:cur.name;
+html='<div class="pp-main">'+
+'<div class="pp-current">'+currentAvatarHTML()+'</div>'+
+'<div class="pp-name">'+label+'</div>'+
+'<button class="pbtn" data-go="chars">'+p.choose+'</button>'+
+'<button class="pbtn alt" data-go="upload">'+p.upload+'</button>'+
+(PHOTO_URL?'<div class="pp-row"><button class="pbtn alt" data-go="upload" data-pick="1">'+p.change+'</button><button class="pbtn alt" data-act="remove">'+p.remove+'</button></div>':'')+
+'<button class="pbtn alt" data-act="default">'+p.def+'</button>'+
+'<p class="privacy">'+p.privacy+'</p>'+
+'</div>';
+}
+else if(CURVIEW==='chars'){
+html='<button class="ov-back" data-go="home">← '+p.back+'</button>'+
+'<div class="char-grid">'+CHARS.map(c=>{
+const on=!(PROF.mode==='photo')&&PROF.char===c.id;
+return '<div class="char-card'+(on?' on':'')+'" data-char="'+c.id+'" role="button" tabindex="0">'+
+(on?'<span class="check">✓</span>':'')+
+'<div class="pf">'+portrait(c)+'</div>'+
+'<b>'+c.name+'</b></div>';
+}).join('')+'</div>';
+}
+else if(CURVIEW==='upload'){
+html='<button class="ov-back" data-go="home">← '+p.back+'</button>'+
+'<div class="up-box">'+
+'<p class="info-text">'+p.formats+'</p>'+
+'<input type="file" id="up-input" accept="image/jpeg,image/png,image/webp" class="hidden">'+
+(UP.img
+?'<canvas id="up-canvas" width="240" height="240"></canvas>'+
+'<label class="up-zoom">'+p.zoom+' <input type="range" id="up-zoom" min="1" max="3" step="0.01" value="'+UP.zoom+'"></label>'+
+'<div class="pp-row"><button class="pbtn" id="up-apply">'+p.apply+'</button><button class="pbtn alt" id="up-cancel">'+p.cancel+'</button></div>'
+:'<button class="pbtn" id="up-pick">'+p.pick+'</button>')+
+'<p class="up-err" id="up-err">'+(UP.err||'')+'</p>'+
+'<p class="privacy">'+p.privacy+'</p>'+
+'</div>';
+}
+b.innerHTML=html;
+bindProfileBody();
+}
+
+function bindProfileBody(){
+const b=$('pp-body');
+b.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{
+SFX.tap();
+if(x.dataset.go==='upload'&&x.dataset.pick){
+CURVIEW='upload';
+renderProfileBody();
+const inp=$('up-input');if(inp)inp.click();
+return;
+}
+CURVIEW=x.dataset.go;
+renderProfileBody();
+});
+b.querySelectorAll('[data-char]').forEach(x=>{
+x.onclick=()=>selectChar(x.dataset.char);
+x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectChar(x.dataset.char)}};
+});
+b.querySelectorAll('[data-act]').forEach(x=>x.onclick=()=>{
+if(x.dataset.act==='remove')removePhoto();
+if(x.dataset.act==='default')setDefault();
+});
+const inp=$('up-input');
+if(inp)inp.onchange=e=>handleFile(e.target.files[0]);
+const pick=$('up-pick');
+if(pick)pick.onclick=()=>{SFX.tap();$('up-input').click()};
+const ap=$('up-apply');
+if(ap)ap.onclick=applyPhoto;
+const cn=$('up-cancel');
+if(cn)cn.onclick=()=>{SFX.tap();resetUpload();CURVIEW='home';renderProfileBody()};
+const zm=$('up-zoom');
+if(zm)zm.oninput=()=>{UP.zoom=+zm.value;drawUp()};
+bindCanvas();
+}
+
+function renderAll(){
+$('profile-btn').innerHTML=currentAvatarHTML();
+if(!$('profile-pop').classList.contains('hidden'))renderProfileBody();
+}
+
+$('profile-btn').onclick=()=>{SFX.tap();openProfile('home')};
+$('pp-close').onclick=()=>{SFX.tap();closeProfile()};
+$('profile-pop').onclick=e=>{if(e.target.id==='profile-pop')closeProfile()};
+$('info-close').onclick=()=>{SFX.tap();closeInfo()};
+$('info-pop').onclick=e=>{if(e.target.id==='info-pop')closeInfo()};
+document.addEventListener('keydown',e=>{
+if(e.key!=='Escape')return;
+if(!$('profile-pop').classList.contains('hidden'))closeProfile();
+if(!$('info-pop').classList.contains('hidden'))closeInfo();
+$('menu-pop').classList.add('hidden');
+});
+
+/* load the saved photo (if the browser allows IndexedDB), then draw the header */
+getPhoto().then(b=>{
+if(b)setPhotoURL(b);
+if(PROF.mode==='photo'&&!PHOTO_URL)PROF.mode='character';
+renderAll();
+}).catch(()=>{
+if(PROF.mode==='photo')PROF.mode='character';
+renderAll();
+});
+
+updateRangeLabels();
+buildMenu();
+renderAll();
 </script>
 </body>
 </html>
