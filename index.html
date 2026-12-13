@@ -285,6 +285,25 @@ filter:drop-shadow(0 1px 0 rgba(255,230,160,.5));
 .game-badge{font-size:12px;padding:6px 9px}
 .char-card .pf{width:72px;height:72px}
 }
+#qwrap.bank-mode{
+  margin:6px -8px!important;
+  padding:0!important;
+  border:0!important;
+  min-width:0!important;
+  align-items:stretch!important;
+  overflow:visible!important;
+}
+#qwrap.bank-mode #question{
+  display:block!important;
+  font-weight:700!important;
+  text-align:center!important;
+  line-height:1.15!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-shadow:0 1px 0 rgba(255,240,200,.7);
+  white-space:nowrap!important;
+}
 #qwrap{min-width:0}
 #question{
   width:100%;
@@ -820,8 +839,26 @@ if(document.fonts)document.fonts.ready.then(fitQuestion);
 
 let recentQuestions=[];
 function fitQuestion(){
-  const q=$('question');
+  const q=$('question'),wrap=$('qwrap');
   q.style.fontSize='';
+  if(S&&S.q&&S.q.bank){
+    wrap.classList.add('bank-mode');
+    q.style.setProperty('box-sizing','border-box','important');
+    q.style.setProperty('width','100%','important');
+    q.style.setProperty('max-width','100%','important');
+    q.style.setProperty('padding','0','important');
+    q.style.setProperty('white-space','nowrap','important');
+    q.style.setProperty('overflow','visible','important');
+    let size=46;
+    q.style.setProperty('font-size',size+'px','important');
+    const available=Math.max(40,wrap.clientWidth-2);
+    while(q.scrollWidth>available&&size>16){
+      size-=0.5;
+      q.style.setProperty('font-size',size+'px','important');
+    }
+    return;
+  }
+  wrap.classList.remove('bank-mode');
   let size=parseFloat(getComputedStyle(q).fontSize);
   while(q.scrollWidth>q.clientWidth && size>8){
     q.style.fontSize=(--size)+'px';
@@ -1511,6 +1548,6 @@ return Object.assign(buildOptions(text,ans),{bank:m||'normal'});
 }
 /* ===== END RANGE FIX ===== */
 </script>
-<script src="range-fix.js?v=15"></script>
+<script src="range-fix.js?v=16"></script>
 </body>
 </html>
