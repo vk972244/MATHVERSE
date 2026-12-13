@@ -343,7 +343,7 @@ function bankTerm(m){
     if(k===0){const n=rnd(10,31);return{t:'√'+(n*n),v:n}}
     if(k===1){const p=[10,15,20,25,30,40,50,60,75][rnd(0,8)],b=normal();return{t:p+'% of '+b,v:b*p/100}}
     if(k===2){const f=[[1,2],[1,3],[1,4],[3,4],[2,5],[3,5]][rnd(0,5)],b=rnd(100,999)*f[1];return{t:f[0]+'/'+f[1]+' of '+b,v:b*f[0]/f[1]}}
-    if(k===3){const a=rnd(10,99),b=rnd(10,99),c=rnd(2,12);return{t:a+' × '+c+' + '+b+' × '+c,v:(a+b)*c}}
+    if(k===3){const a=rnd(10,99),b=rnd(10,99),c=rnd(2,12);return{t:'('+a+' + '+b+') × '+c,v:(a+b)*c}}
     const d=rnd(12,99),q=rnd(10,99);return{t:(q*d)+' ÷ '+d,v:q}
   }
   const k=rnd(0,5);
@@ -392,26 +392,32 @@ function bankMissing(m){
 })();
 
 
-/* ===== v1.6: hard-lock Banking question to one line on narrow phones too ===== */
+/* ===== v1.7: remove the decorative question frame; keep readable one-line text ===== */
 function fitBankQuestion(){
   const q=$('question'),wrap=$('qwrap');
   if(!q||!wrap||!wrap.classList.contains('bank-mode'))return;
   q.style.setProperty('display','block','important');
-  q.style.setProperty('white-space','nowrap','important');
-  q.style.setProperty('word-break','normal','important');
-  q.style.setProperty('overflow-wrap','normal','important');
   q.style.setProperty('box-sizing','border-box','important');
+  q.style.setProperty('background','transparent','important');
+  q.style.setProperty('border','0','important');
+  q.style.setProperty('border-radius','0','important');
+  q.style.setProperty('box-shadow','none','important');
+  q.style.setProperty('padding','0','important');
+  q.style.setProperty('margin','0','important');
   q.style.setProperty('width','100%','important');
   q.style.setProperty('max-width','100%','important');
   q.style.setProperty('min-width','0','important');
-  q.style.setProperty('flex','0 0 auto','important');
-  q.style.setProperty('overflow','hidden','important');
-  q.style.setProperty('margin','0','important');
-  q.style.setProperty('padding','6px 2px','important');
-  const available=Math.max(30,wrap.clientWidth-4);
-  let size=24;
+  q.style.setProperty('white-space','nowrap','important');
+  q.style.setProperty('word-break','normal','important');
+  q.style.setProperty('overflow-wrap','normal','important');
+  q.style.setProperty('overflow','visible','important');
+  q.style.setProperty('text-overflow','clip','important');
+  q.style.setProperty('text-align','center','important');
+  q.style.setProperty('line-height','1.2','important');
+  const available=Math.max(40,wrap.clientWidth-8);
+  let size=26;
   q.style.fontSize=size+'px';
-  for(let i=0;i<30&&q.scrollWidth>available&&size>10;i++){
+  while(q.scrollWidth>available&&size>14){
     size-=0.5;
     q.style.fontSize=size+'px';
   }
@@ -422,27 +428,24 @@ function fitBankQuestion(){
     #qwrap.bank-mode{
       display:flex!important;flex-direction:column!important;
       align-items:stretch!important;justify-content:center!important;
-      min-width:0!important;width:auto!important;overflow:hidden!important;
+      min-width:0!important;overflow:visible!important;
     }
     #qwrap.bank-mode #question{
-      display:block!important;box-sizing:border-box!important;
-      width:100%!important;min-width:0!important;max-width:100%!important;
-      flex:0 0 auto!important;
+      background:transparent!important;border:0!important;
+      border-radius:0!important;box-shadow:none!important;
+      padding:0!important;margin:0!important;
       white-space:nowrap!important;word-break:normal!important;
-      overflow-wrap:normal!important;hyphens:none!important;
-      overflow:hidden!important;text-overflow:clip!important;
-      text-align:center!important;line-height:1.15!important;
-      margin:0!important;padding:6px 2px!important;
+      overflow-wrap:normal!important;overflow:visible!important;
+      text-overflow:clip!important;
     }`;
   document.head.appendChild(st);
-  const originalShowQ=showQ;
+  const priorShowQ=showQ;
   showQ=function(){
-    originalShowQ();
-    const wrap=$('qwrap');
+    priorShowQ();
+    const wrap=$('qwrap'),q=$('question');
     const isBank=!!(S&&S.q&&S.q.bank);
     wrap.classList.toggle('bank-mode',isBank);
     if(isBank){
-      const q=$('question');
       q.textContent=S.q.text;
       requestAnimationFrame(()=>{fitBankQuestion();requestAnimationFrame(fitBankQuestion)});
     }
