@@ -773,6 +773,17 @@ return q;
 }
 
 let recentQuestions=[];
+function fitQuestion(){
+  const q=$('question');
+  q.style.fontSize='';
+  let size=parseFloat(getComputedStyle(q).fontSize);
+  while(q.scrollWidth>q.clientWidth && size>14){
+    q.style.fontSize=(--size)+'px';
+  }
+}
+
+let recentQuestions=[];   // ye line pehle se hai
+function showQ(){
 function showQ(){
 let candidate=makeQuestion(),tries=0;
 while(recentQuestions.includes(candidate.text)&&tries++<40)candidate=makeQuestion();
