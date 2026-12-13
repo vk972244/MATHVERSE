@@ -132,15 +132,6 @@ margin-bottom:4px
 #over p{font-size:19px;color:var(--ink)}
 
 /* ---------- GOD OF WAR: scorched parchment ---------- */
-body.god{background:#1c0f08}
-body.god #app{
-background:
-var(--grain),
-radial-gradient(ellipse at 50% 100%,rgba(140,30,10,.35),transparent 60%),
-radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(60,25,8,.65) 100%),
-#c9a374
-}
-
 #home-screen,#play-screen,#train-screen,#lessons-screen{flex:1;min-height:0;display:flex;flex-direction:column}
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px}
 .topbar h2{margin:0;color:var(--burgundy);font-family:var(--display);letter-spacing:2px}
@@ -976,12 +967,10 @@ $('game').classList.add('hidden');
 $('over').classList.remove('hidden');
 $('otitle').textContent=why;
 $('osum').textContent=T().score+' '+S.score+'  |  '+T().cor+' '+S.correct+'  |  '+T().modes[cfg.mode];
-document.body.classList.remove('god');
 }
 
 function toMenu(){
 if(S){recordGame();S.over=true;clearInterval(S.iv)}
-document.body.classList.remove('god');
 $('game').classList.add('hidden');
 $('over').classList.add('hidden');
 $('menuwrap').classList.remove('hidden');
@@ -992,7 +981,6 @@ recentQuestions=[];
 audio();
 SFX.start();
 S={score:0,streak:0,maxStreak:0,correct:0,lives:3,left:cfg.timer,elapsed:0,over:false};
-document.body.classList.toggle('god',cfg.mode==='god');
 $('menuwrap').classList.add('hidden');
 $('over').classList.add('hidden');
 $('game').classList.remove('hidden');
@@ -1086,7 +1074,6 @@ $('m-exit').onclick=()=>{
 SFX.tap();
 $('menu-pop').classList.add('hidden');
 if(S){recordGame();S.over=true;clearInterval(S.iv)}
-document.body.classList.remove('god');
 $('game').classList.add('hidden');
 $('over').classList.add('hidden');
 $('menuwrap').classList.add('hidden');
