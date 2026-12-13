@@ -216,19 +216,15 @@ syncRange=function(which){if(!sliderOn())return;_syncRangeOrig(which)}
 
 /* ===== v1.4: bank layout, level labels, streak flame ===== */
 /* remove the "N digit level" label from every mode; bank and ratio keep their own label */
-function splitEq(text){
-if(text.length<=22)return[text];
-const mid=text.length/2;let best=-1,bd=1e9,m;
-const re=/\s(\+|−|-|×|÷|=)\s/g;
-while((m=re.exec(text))){const d=Math.abs(m.index-mid);if(d<bd){bd=d;best=m.index}}
-if(best<0)return[text];
-const left=text.slice(0,best+2).trim();
-const right=text.slice(best+3).trim();
-return[left,right]
+function fitBankQuestion(){
+const q=$('question');
+if(!q||!$('qwrap').classList.contains('bank-mode'))return;
+let size=28;
+q.style.fontSize=size+'px';
+while(q.scrollWidth>q.clientWidth&&size>12){
+size-=1;
+q.style.fontSize=size+'px';
 }
-function bankSize(len,lines){
-if(lines>1)return len<=40?'20px':'17px';
-return len<=14?'28px':len<=24?'23px':'20px'
 }
 const _showQ2=showQ;
 showQ=function(){
@@ -237,11 +233,10 @@ const q=$('question'),qw=$('qwrap'),lvl=$('lvl');
 const isBank=!!S.q.bank;
 qw.classList.toggle('bank-mode',isBank);
 if(isBank){
-const lines=splitEq(S.q.text);
-q.textContent='';
-lines.forEach((ln,i)=>{if(i)q.appendChild(document.createElement('br'));q.appendChild(document.createTextNode(ln))});
-q.style.fontSize=bankSize(S.q.text.length,lines.length);
+q.textContent=S.q.text;
+q.style.fontSize='28px';
 lvl.classList.remove('hidden');
+requestAnimationFrame(fitBankQuestion);
 }
 else if(S.q.isRatio){
 lvl.classList.remove('hidden');
@@ -252,6 +247,7 @@ lvl.textContent='';
 lvl.classList.add('hidden');
 }
 };
+window.addEventListener('resize',fitBankQuestion);
 
 /* streak flame every 5 correct answers in a row, in every mode */
 const _updHud2=updHud;
@@ -284,8 +280,8 @@ setTimeout(()=>f.remove(),1600)
 const st=document.createElement('style');
 st.textContent=`
 #qwrap.bank-mode #question{
-width:calc(100% - 8px);max-width:100%;margin:4px;padding:12px 14px;
-line-height:1.45;white-space:normal;overflow-wrap:anywhere;word-break:normal;
+width:calc(100% - 8px);max-width:100%;margin:4px;padding:10px 8px;
+line-height:1.2;white-space:nowrap;overflow:hidden;overflow-wrap:normal;word-break:keep-all;
 background:linear-gradient(#fffaf0,#eadcb4);border:1px solid #b8892b;border-radius:14px;
 box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(90,60,20,.25)}
 #qwrap.bank-mode #lvl{letter-spacing:.5px}
