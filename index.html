@@ -1073,11 +1073,15 @@ const CHARS=[
 {id:'usha',name:'USHA',file:'usha.png'}
 ];
 const CHAR_IMG={};
+const CHAR_URL={};
 CHARS.forEach(c=>{
   const im=new Image();
+  const src=new URL('./'+c.file,document.baseURI);
+  src.searchParams.set('v','2');
+  CHAR_URL[c.id]=src.href;
   im.onload=()=>{CHAR_IMG[c.id]=true;renderAll()};
-  im.onerror=()=>console.error('Image nahi mili:', c.file);
-  im.src=c.file;
+  im.onerror=()=>{CHAR_IMG[c.id]=false;console.error('Character image load failed:',src.href)};
+  im.src=src.href;
 });
 const PROF={char:'risha',mode:'character'};
 try{
@@ -1109,7 +1113,7 @@ current:'मौजूदा प्रोफ़ाइल',yourPhoto:'आपकी
 };
 
 function charOf(id){return CHARS.find(c=>c.id===id)||CHARS[0]}
-function portrait(c){return CHAR_IMG[c.id]?'<img src="'+c.file+'" alt="'+c.name+'">':'<div class="ph">'+c.name[0]+'</div>'}
+function portrait(c){return CHAR_IMG[c.id]?'<img src="'+(CHAR_URL[c.id]||c.file)+'" alt="'+c.name+'">':'<div class="ph">'+c.name[0]+'</div>'}
 function currentAvatarHTML(){
 if(PROF.mode==='photo'&&PHOTO_URL)return '<img src="'+PHOTO_URL+'" alt="">';
 return portrait(charOf(PROF.char))
