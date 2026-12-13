@@ -343,7 +343,7 @@ function bankTerm(m){
     if(k===0){const n=rnd(10,31);return{t:'√'+(n*n),v:n}}
     if(k===1){const p=[10,15,20,25,30,40,50,60,75][rnd(0,8)],b=normal();return{t:p+'% of '+b,v:b*p/100}}
     if(k===2){const f=[[1,2],[1,3],[1,4],[3,4],[2,5],[3,5]][rnd(0,5)],b=rnd(100,999)*f[1];return{t:f[0]+'/'+f[1]+' of '+b,v:b*f[0]/f[1]}}
-    if(k===3){const a=rnd(10,99),b=rnd(10,99),c=rnd(2,12);return{t:'('+a+' + '+b+') × '+c,v:(a+b)*c}}
+    if(k===3){const a=rnd(10,99),b=rnd(10,99),c=rnd(2,12);return{t:a+' × '+c+' + '+b+' × '+c,v:(a+b)*c}}
     const d=rnd(12,99),q=rnd(10,99);return{t:(q*d)+' ÷ '+d,v:q}
   }
   const k=rnd(0,5);
@@ -409,9 +409,9 @@ function fitBankQuestion(){
   q.style.setProperty('margin','0','important');
   q.style.setProperty('padding','6px 2px','important');
   const available=Math.max(30,wrap.clientWidth-4);
-  let size=20;
+  let size=24;
   q.style.fontSize=size+'px';
-  for(let i=0;i<30&&q.scrollWidth>available&&size>7;i++){
+  for(let i=0;i<30&&q.scrollWidth>available&&size>10;i++){
     size-=0.5;
     q.style.fontSize=size+'px';
   }
