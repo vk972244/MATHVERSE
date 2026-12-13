@@ -415,9 +415,9 @@ function fitBankQuestion(){
   q.style.setProperty('text-align','center','important');
   q.style.setProperty('line-height','1.2','important');
   const available=Math.max(40,wrap.clientWidth-2);
-  let size=36;
+  let size=44;
   q.style.fontSize=size+'px';
-  while(q.scrollWidth>available&&size>17){
+  while(q.scrollWidth>available&&size>16){
     size-=0.5;
     q.style.fontSize=size+'px';
   }
@@ -429,7 +429,7 @@ function fitBankQuestion(){
       display:flex!important;flex-direction:column!important;
       align-items:stretch!important;justify-content:center!important;
       min-width:0!important;overflow:visible!important;
-      margin:6px 4px!important;
+      margin:6px -8px!important;
     }
     #qwrap.bank-mode #question{
       background:transparent!important;border:0!important;
