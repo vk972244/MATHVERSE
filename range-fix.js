@@ -390,3 +390,67 @@ function bankMissing(m){
     }`;
   document.head.appendChild(st);
 })();
+
+
+/* ===== v1.6: hard-lock Banking question to one line on narrow phones too ===== */
+function fitBankQuestion(){
+  const q=$('question'),wrap=$('qwrap');
+  if(!q||!wrap||!wrap.classList.contains('bank-mode'))return;
+  q.style.setProperty('display','block','important');
+  q.style.setProperty('white-space','nowrap','important');
+  q.style.setProperty('word-break','normal','important');
+  q.style.setProperty('overflow-wrap','normal','important');
+  q.style.setProperty('box-sizing','border-box','important');
+  q.style.setProperty('width','100%','important');
+  q.style.setProperty('max-width','100%','important');
+  q.style.setProperty('min-width','0','important');
+  q.style.setProperty('flex','0 0 auto','important');
+  q.style.setProperty('overflow','hidden','important');
+  q.style.setProperty('margin','0','important');
+  q.style.setProperty('padding','6px 2px','important');
+  const available=Math.max(30,wrap.clientWidth-4);
+  let size=20;
+  q.style.fontSize=size+'px';
+  for(let i=0;i<30&&q.scrollWidth>available&&size>7;i++){
+    size-=0.5;
+    q.style.fontSize=size+'px';
+  }
+}
+(function(){
+  const st=document.createElement('style');
+  st.textContent=`
+    #qwrap.bank-mode{
+      display:flex!important;flex-direction:column!important;
+      align-items:stretch!important;justify-content:center!important;
+      min-width:0!important;width:auto!important;overflow:hidden!important;
+    }
+    #qwrap.bank-mode #question{
+      display:block!important;box-sizing:border-box!important;
+      width:100%!important;min-width:0!important;max-width:100%!important;
+      flex:0 0 auto!important;
+      white-space:nowrap!important;word-break:normal!important;
+      overflow-wrap:normal!important;hyphens:none!important;
+      overflow:hidden!important;text-overflow:clip!important;
+      text-align:center!important;line-height:1.15!important;
+      margin:0!important;padding:6px 2px!important;
+    }`;
+  document.head.appendChild(st);
+  const originalShowQ=showQ;
+  showQ=function(){
+    originalShowQ();
+    const wrap=$('qwrap');
+    const isBank=!!(S&&S.q&&S.q.bank);
+    wrap.classList.toggle('bank-mode',isBank);
+    if(isBank){
+      const q=$('question');
+      q.textContent=S.q.text;
+      requestAnimationFrame(()=>{fitBankQuestion();requestAnimationFrame(fitBankQuestion)});
+    }
+  };
+  window.addEventListener('resize',()=>requestAnimationFrame(fitBankQuestion),{passive:true});
+  if(window.ResizeObserver){
+    const ro=new ResizeObserver(()=>fitBankQuestion());
+    const wrap=$('qwrap');
+    if(wrap)ro.observe(wrap);
+  }
+})();
