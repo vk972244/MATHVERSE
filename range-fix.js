@@ -415,9 +415,9 @@ function fitBankQuestion(){
   q.style.setProperty('text-align','center','important');
   q.style.setProperty('line-height','1.2','important');
   const available=Math.max(40,wrap.clientWidth-8);
-  let size=26;
+  let size=29;
   q.style.fontSize=size+'px';
-  while(q.scrollWidth>available&&size>14){
+  while(q.scrollWidth>available&&size>16){
     size-=0.5;
     q.style.fontSize=size+'px';
   }
