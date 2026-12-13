@@ -292,6 +292,8 @@ filter:drop-shadow(0 1px 0 rgba(255,230,160,.5));
   overflow-x:auto;
   overflow-y:hidden;
 }
+#opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.opt{min-width:0;padding-left:4px;padding-right:4px}
 </style>
 </head>
 <body>
@@ -772,14 +774,27 @@ q.bank=m;
 return q;
 }
 
+// text, font ya screen size badle to equation dobara fit karo
+new MutationObserver(fitQuestion).observe($('question'),{childList:true,characterData:true,subtree:true});
+window.addEventListener('resize',fitQuestion);
+if(document.fonts)document.fonts.ready.then(fitQuestion);
+
 let recentQuestions=[];
 function fitQuestion(){
   const q=$('question');
   q.style.fontSize='';
   let size=parseFloat(getComputedStyle(q).fontSize);
-  while(q.scrollWidth>q.clientWidth && size>14){
+  while(q.scrollWidth>q.clientWidth && size>8){
     q.style.fontSize=(--size)+'px';
   }
+}
+
+function fitOptions(){
+document.querySelectorAll('#opts .opt').forEach(b=>{
+b.style.fontSize='';
+let size=parseFloat(getComputedStyle(b).fontSize);
+while(b.scrollWidth>b.clientWidth && size>12)b.style.fontSize=(--size)+'px';
+});
 }
 
 function showQ(){
@@ -793,6 +808,7 @@ const box=$('opts');
 box.innerHTML='';
 S.q.opts.forEach((o,i)=>box.appendChild(optBtn(o,i)));
 box.appendChild(optBtn(T().none,4,true));
+fitOptions();
 S.qLeft=MODES[cfg.mode].secs;
 $('lvl').textContent=S.q.bank?BANK_LVL[S.q.bank][LANG]:S.q.isRatio?(LANG==='hi'?'अनुपात ज्ञात करें':'Find the Ratio'):digitsNow()+' '+T().dig;
 $('mode-badge').textContent=LANG==='hi'?T().modes[cfg.mode]+' मोड':T().modes[cfg.mode]+' Mode';
