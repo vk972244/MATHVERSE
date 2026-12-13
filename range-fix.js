@@ -305,3 +305,88 @@ st.textContent=`
 `;
 document.head.appendChild(st)
 })();
+
+
+/* ===== v1.5: Banking simplification stays on ONE horizontal line ===== */
+function fitBankQuestion(){
+  const q=$('question'),wrap=$('qwrap');
+  if(!q||!wrap||!wrap.classList.contains('bank-mode'))return;
+  q.style.display='block';
+  q.style.whiteSpace='nowrap';
+  q.style.wordBreak='normal';
+  q.style.overflow='hidden';
+  q.style.width='100%';
+  q.style.maxWidth='100%';
+  q.style.flex='0 0 auto';
+  let size=22;
+  q.style.fontSize=size+'px';
+  const available=Math.max(40,wrap.clientWidth-20);
+  while(q.scrollWidth>available&&size>9){
+    size-=1;
+    q.style.fontSize=size+'px';
+  }
+}
+
+/* Banking level uses larger values without changing how many terms/questions appear.
+   Normal: mostly 2-3 digit values. Hard: mostly 3-4 digit values. */
+function bankTerm(m){
+  const normal=()=>rnd(100,999);
+  const hard=()=>rnd(1000,9999);
+  if(m==='easy'){
+    const k=rnd(0,2);
+    if(k===0){const a=rnd(2,12),b=rnd(2,12);return{t:a+' × '+b,v:a*b}}
+    if(k===1){const d=rnd(2,12),q=rnd(2,20);return{t:(q*d)+' ÷ '+d,v:q}}
+    const n=rnd(3,60);return{t:String(n),v:n}
+  }
+  if(m==='normal'){
+    const k=rnd(0,4);
+    if(k===0){const n=rnd(10,31);return{t:'√'+(n*n),v:n}}
+    if(k===1){const p=[10,15,20,25,30,40,50,60,75][rnd(0,8)],b=normal();return{t:p+'% of '+b,v:b*p/100}}
+    if(k===2){const f=[[1,2],[1,3],[1,4],[3,4],[2,5],[3,5]][rnd(0,5)],b=rnd(100,999)*f[1];return{t:f[0]+'/'+f[1]+' of '+b,v:b*f[0]/f[1]}}
+    if(k===3){const a=rnd(10,99),b=rnd(10,99),c=rnd(2,12);return{t:'('+a+' + '+b+') × '+c,v:(a+b)*c}}
+    const d=rnd(12,99),q=rnd(10,99);return{t:(q*d)+' ÷ '+d,v:q}
+  }
+  const k=rnd(0,5);
+  if(k===0){const a=rnd(100,999),b=rnd(10,99);return{t:a+' × '+b,v:a*b}}
+  if(k===1){const n=rnd(20,99);return{t:n+'²',v:n*n}}
+  if(k===2){const n=rnd(10,30);return{t:n+'³',v:n*n*n}}
+  if(k===3){const n=rnd(30,99);return{t:'√'+(n*n),v:n}}
+  if(k===4){const d=rnd(20,99),q=rnd(100,999);return{t:(q*d)+' ÷ '+d,v:q}}
+  const a=hard();return{t:a+' × 0.5',v:a*0.5}
+}
+function bankMissing(m){
+  const k=rnd(0,2);
+  let text,ans;
+  if(k===0){
+    const a=m==='normal'?rnd(10,99):rnd(100,999);
+    const x=m==='normal'?rnd(10,99):rnd(100,999);
+    const b=m==='normal'?rnd(100,999):rnd(1000,9999);
+    const plus=Math.random()<.5||x*a-b<=0;
+    const c=plus?x*a+b:x*a-b;
+    text='? × '+a+(plus?' + ':' − ')+b+' = '+c;ans=x;
+  }else if(k===1){
+    const a=m==='normal'?rnd(10,99):rnd(100,999);
+    const q=m==='normal'?rnd(10,99):rnd(100,999);
+    const b=m==='normal'?rnd(100,999):rnd(1000,9999);
+    text='? ÷ '+a+' + '+b+' = '+(q+b);ans=q*a;
+  }else{
+    const x=m==='normal'?rnd(10,99):rnd(100,999);
+    const b=m==='normal'?rnd(100,999):rnd(1000,9999);
+    text='? % of '+b+' = '+(+(x*b/100).toFixed(2));ans=x;
+  }
+  return Object.assign(buildOptions(text,ans),{bank:m||'normal'});
+}
+(function(){
+  const st=document.createElement('style');
+  st.textContent=`
+    #qwrap.bank-mode{align-items:stretch;overflow:hidden}
+    #qwrap.bank-mode #question{
+      display:block!important;flex:0 0 auto!important;
+      width:100%!important;max-width:100%!important;
+      white-space:nowrap!important;word-break:normal!important;
+      overflow:hidden!important;overflow-wrap:normal!important;
+      text-align:center;line-height:1.15;
+      padding:8px 4px;margin:0;
+    }`;
+  document.head.appendChild(st);
+})();
