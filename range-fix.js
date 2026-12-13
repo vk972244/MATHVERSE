@@ -414,10 +414,10 @@ function fitBankQuestion(){
   q.style.setProperty('text-overflow','clip','important');
   q.style.setProperty('text-align','center','important');
   q.style.setProperty('line-height','1.2','important');
-  const available=Math.max(40,wrap.clientWidth-8);
-  let size=29;
+  const available=Math.max(40,wrap.clientWidth-2);
+  let size=36;
   q.style.fontSize=size+'px';
-  while(q.scrollWidth>available&&size>16){
+  while(q.scrollWidth>available&&size>17){
     size-=0.5;
     q.style.fontSize=size+'px';
   }
@@ -429,11 +429,12 @@ function fitBankQuestion(){
       display:flex!important;flex-direction:column!important;
       align-items:stretch!important;justify-content:center!important;
       min-width:0!important;overflow:visible!important;
+      margin:6px 4px!important;
     }
     #qwrap.bank-mode #question{
       background:transparent!important;border:0!important;
       border-radius:0!important;box-shadow:none!important;
-      padding:0!important;margin:0!important;
+      padding:0!important;margin:0!important;width:100%!important;max-width:100%!important;
       white-space:nowrap!important;word-break:normal!important;
       overflow-wrap:normal!important;overflow:visible!important;
       text-overflow:clip!important;
