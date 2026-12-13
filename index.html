@@ -10,13 +10,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#7a2e1d">
 <title>MATHVERSE</title>
-#qwrap{min-width:0}
-#question{
-  width:100%;
-  white-space:nowrap;
-  overflow-x:auto;
-  overflow-y:hidden;
-}
 <style>
 :root{
 --paper:#F5F2EB;
@@ -291,6 +284,13 @@ filter:drop-shadow(0 1px 0 rgba(255,230,160,.5));
 #intro h1{font-size:36px;letter-spacing:3px}
 .game-badge{font-size:12px;padding:6px 9px}
 .char-card .pf{width:72px;height:72px}
+}
+#qwrap{min-width:0}
+#question{
+  width:100%;
+  white-space:nowrap;
+  overflow-x:auto;
+  overflow-y:hidden;
 }
 </style>
 </head>
@@ -782,14 +782,13 @@ function fitQuestion(){
   }
 }
 
-let recentQuestions=[];   // ye line pehle se hai
-function showQ(){
 function showQ(){
 let candidate=makeQuestion(),tries=0;
 while(recentQuestions.includes(candidate.text)&&tries++<40)candidate=makeQuestion();
 S.q=candidate;recentQuestions.push(S.q.text);if(recentQuestions.length>15)recentQuestions.shift();
 S.locked=false;
 $('question').textContent=S.q.text;
+fitQuestion();
 const box=$('opts');
 box.innerHTML='';
 S.q.opts.forEach((o,i)=>box.appendChild(optBtn(o,i)));
