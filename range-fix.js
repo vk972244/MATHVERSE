@@ -392,35 +392,37 @@ function bankMissing(m){
 })();
 
 
-/* ===== v1.7: remove the decorative question frame; keep readable one-line text ===== */
+/* ===== v1.8: real text-width auto scaling for Banking questions ===== */
 function fitBankQuestion(){
   const q=$('question'),wrap=$('qwrap');
   if(!q||!wrap||!wrap.classList.contains('bank-mode'))return;
   q.style.setProperty('display','block','important');
   q.style.setProperty('box-sizing','border-box','important');
-  q.style.setProperty('background','transparent','important');
-  q.style.setProperty('border','0','important');
-  q.style.setProperty('border-radius','0','important');
-  q.style.setProperty('box-shadow','none','important');
-  q.style.setProperty('padding','0','important');
-  q.style.setProperty('margin','0','important');
   q.style.setProperty('width','100%','important');
   q.style.setProperty('max-width','100%','important');
   q.style.setProperty('min-width','0','important');
+  q.style.setProperty('padding','0','important');
+  q.style.setProperty('margin','0','important');
   q.style.setProperty('white-space','nowrap','important');
   q.style.setProperty('word-break','normal','important');
   q.style.setProperty('overflow-wrap','normal','important');
   q.style.setProperty('overflow','visible','important');
-  q.style.setProperty('text-overflow','clip','important');
+  q.style.setProperty('background','transparent','important');
+  q.style.setProperty('border','0','important');
+  q.style.setProperty('border-radius','0','important');
+  q.style.setProperty('box-shadow','none','important');
   q.style.setProperty('text-align','center','important');
-  q.style.setProperty('line-height','1.2','important');
-  const available=Math.max(40,wrap.clientWidth-2);
-  let size=44;
-  q.style.fontSize=size+'px';
-  while(q.scrollWidth>available&&size>16){
-    size-=0.5;
-    q.style.fontSize=size+'px';
-  }
+  q.style.setProperty('line-height','1.15','important');
+
+  const available=Math.max(100,document.documentElement.clientWidth-24);
+  const range=document.createRange();
+  range.selectNodeContents(q);
+  q.style.setProperty('font-size','100px','important');
+  const measured=Math.max(1,range.getBoundingClientRect().width);
+  const target=available*0.92;
+  const maxSize=Math.min(110,available*0.30);
+  const size=Math.max(18,Math.min(maxSize,100*target/measured));
+  q.style.setProperty('font-size',size.toFixed(1)+'px','important');
 }
 (function(){
   const st=document.createElement('style');
@@ -429,20 +431,20 @@ function fitBankQuestion(){
       display:flex!important;flex-direction:column!important;
       align-items:stretch!important;justify-content:center!important;
       min-width:0!important;overflow:visible!important;
-      margin:6px -8px!important;
+      margin:6px 0!important;padding:0!important;
+      border-left:0!important;border-right:0!important;
     }
     #qwrap.bank-mode #question{
-      background:transparent!important;border:0!important;
-      border-radius:0!important;box-shadow:none!important;
-      padding:0!important;margin:0!important;width:100%!important;max-width:100%!important;
-      white-space:nowrap!important;word-break:normal!important;
-      overflow-wrap:normal!important;overflow:visible!important;
-      text-overflow:clip!important;
+      width:100%!important;max-width:100%!important;
+      padding:0!important;margin:0!important;
+      border:0!important;border-radius:0!important;
+      background:transparent!important;box-shadow:none!important;
+      white-space:nowrap!important;overflow:visible!important;
     }`;
   document.head.appendChild(st);
-  const priorShowQ=showQ;
+  const previousShowQ=showQ;
   showQ=function(){
-    priorShowQ();
+    previousShowQ();
     const wrap=$('qwrap'),q=$('question');
     const isBank=!!(S&&S.q&&S.q.bank);
     wrap.classList.toggle('bank-mode',isBank);
